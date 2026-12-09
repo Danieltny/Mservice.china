@@ -7,37 +7,43 @@
 <meta name="claude:search" content="Company website for MS Services China, a sourcing and supplier verification service in China for importers. Shows services, a checklist to use before paying a supplier, and recent Instagram posts from @mservice_china with links to each reel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #F5F2EC;
+  --paper: #FBF3F1;
   --surface: #FFFFFF;
-  --ink: #1C2127;
-  --muted: #5A626D;
-  --accent: #A8321F;
-  --line: #DCD6CA;
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --crimson: #7A0C1E;
+  --red: #B3122A;
+  --gold: #C9A55A;
+  --ink: #2A1518;
+  --muted: #6E5558;
+  --line: #E8D6CF;
+  --font-display: "Source Serif 4", "Noto Serif SC", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #15181C;
-    --surface: #1E2328;
-    --ink: #ECE8E1;
-    --muted: #A3ABB5;
-    --accent: #E0735C;
-    --line: #333A42;
+    --paper: #1A0E10;
+    --surface: #251518;
+    --crimson: #F0C7A8;
+    --red: #E0525F;
+    --gold: #D8B26E;
+    --ink: #F6E9E4;
+    --muted: #B9A39F;
+    --line: #4A2A2F;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #15181C;
-  --surface: #1E2328;
-  --ink: #ECE8E1;
-  --muted: #A3ABB5;
-  --accent: #E0735C;
-  --line: #333A42;
+  --paper: #1A0E10;
+  --surface: #251518;
+  --crimson: #F0C7A8;
+  --red: #E0525F;
+  --gold: #D8B26E;
+  --ink: #F6E9E4;
+  --muted: #B9A39F;
+  --line: #4A2A2F;
   color-scheme: dark;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -51,68 +57,105 @@ body {
   font-size: 17px;
   line-height: 1.6;
 }
-a { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--red); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-header.top { border-bottom: 1px solid var(--line); }
+.ribbon {
+  height: 6px;
+  background: linear-gradient(90deg, var(--crimson), var(--red) 40%, var(--gold) 50%, var(--red) 60%, var(--crimson));
+}
+
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
 header.top .wrap {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px;
+  gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px;
 }
-.brand {
-  font-family: var(--font-display); font-weight: 700; font-size: 20px;
-  color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--crimson); }
+.brand img { height: 46px; width: auto; display: block; }
+.brand span {
+  font-family: var(--font-display); font-weight: 700; font-size: 18px;
+  letter-spacing: 0.04em;
 }
 nav.menu { display: flex; gap: 22px; flex-wrap: wrap; }
 nav.menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
-nav.menu a:hover { color: var(--ink); }
+nav.menu a:hover { color: var(--red); }
 
-.hero { padding: 72px 0 56px; }
+.hero-band {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 165, 90, 0.16), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(179, 18, 42, 0.07), transparent 50%);
+}
+.hero {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+  padding: 64px 20px 56px;
+}
+.eyebrow {
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin: 0 0 16px;
+}
 .hero h1 {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.12;
-  margin: 0 0 20px; max-width: 18ch; text-wrap: balance;
+  font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12;
+  color: var(--crimson); margin: 0 0 20px; text-wrap: balance;
 }
-.hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 58ch; margin: 0 0 28px; }
+.hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+.hero-art {
+  background: var(--surface); border: 1px solid var(--gold); border-radius: 10px;
+  padding: 18px; box-shadow: 0 18px 40px -22px rgba(122, 12, 30, 0.45);
+}
+.hero-art img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
 .btn {
-  display: inline-block; background: var(--accent); color: #fff;
+  display: inline-block; background: var(--red); color: #fff;
   padding: 12px 22px; border-radius: 4px; text-decoration: none;
-  font-weight: 600; font-size: 15px;
+  font-weight: 600; font-size: 15px; border: 1px solid var(--red);
 }
 .btn.ghost {
-  background: transparent; color: var(--ink);
-  border: 1px solid var(--line); margin-left: 10px;
+  background: transparent; color: var(--crimson);
+  border: 1px solid var(--gold); margin-left: 10px;
 }
-.btn:hover { filter: brightness(1.06); }
+.btn:hover { filter: brightness(1.08); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--crimson); }
 
-section { padding: 56px 0; border-top: 1px solid var(--line); }
+section { padding: 60px 0; border-top: 1px solid var(--line); }
 section h2 {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 12px; text-wrap: balance;
+  font-family: var(--font-display); font-weight: 700; color: var(--crimson);
+  font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 10px; text-wrap: balance;
 }
-section .intro { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+section .intro { color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
 
 .services {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  counter-reset: svc;
 }
 .service {
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: 24px;
+  padding: 26px 24px 24px; border-top: 3px solid var(--red);
+  counter-increment: svc;
 }
-.service h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 8px; }
+.service::before {
+  content: "0" counter(svc);
+  display: block; font-family: var(--font-display); font-size: 0.95rem;
+  color: var(--gold); letter-spacing: 0.12em; margin-bottom: 14px; font-weight: 600;
+}
+.service h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--crimson); margin: 0 0 8px; }
 .service p { margin: 0; color: var(--muted); font-size: 15px; }
 
-.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 70ch; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; max-width: 70ch; }
 .checklist li {
-  display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
+  display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start;
 }
 .checklist .tick {
-  width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 4px;
-  margin-top: 3px;
+  width: 26px; height: 26px; background: var(--red); border: 2px solid var(--gold);
+  border-radius: 4px; margin-top: 2px; position: relative;
 }
-.checklist strong { display: block; }
+.checklist .tick::after {
+  content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px;
+  border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.checklist strong { display: block; color: var(--ink); }
 .checklist span { color: var(--muted); font-size: 15px; }
 
 .posts {
@@ -121,34 +164,47 @@ section .intro { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
 .post {
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
   padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  border-left: 3px solid var(--gold);
 }
 .post .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .post p { margin: 0; font-size: 15px; }
 .post .more { margin-top: auto; font-size: 14px; font-weight: 600; }
 
 .contact {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: 36px; display: flex; gap: 24px; align-items: center;
-  justify-content: space-between; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--crimson), #4A0712);
+  color: #FBF3F1; border-radius: 10px; padding: 40px;
+  display: flex; gap: 24px; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; border: 1px solid var(--gold);
 }
-.contact h2 { margin-bottom: 6px; }
-.contact p { margin: 0; color: var(--muted); max-width: 46ch; }
+.contact h2 { color: #FBF3F1; margin-bottom: 8px; }
+.contact p { margin: 0; color: #E9D3CF; max-width: 46ch; }
 
-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+footer { border-top: 1px solid var(--gold); padding: 26px 0; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer a { color: var(--red); }
 
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 20px 40px; }
+  .hero-art { order: -1; max-width: 520px; }
+}
 @media (max-width: 560px) {
-  .hero { padding: 48px 0 40px; }
+  .brand img { height: 38px; }
+  .brand span { display: none; }
   .btn.ghost { margin-left: 0; margin-top: 10px; display: inline-block; }
-  .contact { padding: 24px; }
+  .contact { padding: 26px; }
 }
 </style>
 </head>
 <body>
 
+<div class="ribbon" aria-hidden="true"></div>
+
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio">MS Services China</a>
+    <a class="brand" href="#inicio">
+      <img src="logo.png" alt="MS Services China logo">
+      <span>MS Services China</span>
+    </a>
     <nav class="menu" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#checklist">Checklist</a>
@@ -159,17 +215,23 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </header>
 
 <main>
-  <div class="wrap">
-    <div class="hero" id="inicio">
-      <h1>Import from China with verified suppliers.</h1>
-      <p class="lead">We find and check suppliers for your business, handle the communication with them, and support you through the import process. The goal is for your next order to be a good purchase, not an expensive surprise.</p>
-      <a class="btn" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Message us on Instagram</a>
-      <a class="btn ghost" href="#services">See services</a>
+  <div class="hero-band" id="inicio">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Sourcing &amp; import from China</p>
+        <h1>Import from China with verified suppliers.</h1>
+        <p class="lead">We find and check suppliers for your business, handle the communication with them, and support you through the import process. The goal is for your next order to be a good purchase, not an expensive surprise.</p>
+        <a class="btn" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Message us on Instagram</a>
+        <a class="btn ghost" href="#services">See services</a>
+      </div>
+      <div class="hero-art">
+        <img src="logo.png" alt="MS Services China logo, a red lotus with the MS monogram above the words MS Services China">
+      </div>
     </div>
   </div>
 
-  <section id="services">
-    <div class="wrap">
+  <div class="wrap">
+    <section id="services">
       <h2>What we do</h2>
       <p class="intro">We work from the first contact with a supplier through to guidance on importing.</p>
       <div class="services">
@@ -190,11 +252,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p>Support for the import process and for your business in the Chinese market, from your first order to ongoing operations.</p>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="checklist">
-    <div class="wrap">
+    <section id="checklist">
       <h2>Before your next order</h2>
       <p class="intro">A practical summary of the points that often separate a good purchase from a problem.</p>
       <ol class="checklist" style="padding-left:0">
@@ -204,11 +264,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <li><span class="tick" aria-hidden="true"></span><div><strong>Ask for samples and inspect before shipment.</strong><span>Quality is checked with the product in hand, not only from photos.</span></div></li>
         <li><span class="tick" aria-hidden="true"></span><div><strong>Calculate the full landed cost.</strong><span>Freight, duties, customs fees and surprises can completely change the math.</span></div></li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section id="posts">
-    <div class="wrap">
+    <section id="posts">
       <h2>Recent posts</h2>
       <p class="intro">Tips and behind-the-scenes from our work. Summaries of our original Instagram posts.</p>
       <div class="posts">
@@ -228,20 +286,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <a class="more" href="https://www.instagram.com/reel/Dgt9VhNBq40/" target="_blank" rel="noopener">Watch on Instagram →</a>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact">
-    <div class="wrap">
+    <section id="contact">
       <div class="contact">
         <div>
           <h2>Let's talk about your project</h2>
           <p>Tell us what you want to import and we'll show you where to start. Contact is through Instagram.</p>
         </div>
-        <a class="btn" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Send a message on Instagram</a>
+        <a class="btn gold" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Send a message on Instagram</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>

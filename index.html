@@ -4,307 +4,308 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MS Services China</title>
-<meta name="claude:search" content="Company website for MS Services China, a sourcing and supplier verification service in China for importers. Shows services, a checklist to use before paying a supplier, and recent Instagram posts from @mservice_china with links to each reel.">
+<meta name="description" content="MS Services China helps importers source and verify suppliers in China, handle communication, and support the import process.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #FBF3F1;
-  --surface: #FFFFFF;
-  --crimson: #7A0C1E;
-  --red: #B3122A;
-  --gold: #C9A55A;
-  --ink: #2A1518;
-  --muted: #6E5558;
-  --line: #E8D6CF;
-  --font-display: "Source Serif 4", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --paper: #FAF4ED;
+  --white: #FFFFFF;
+  --crimson: #70162C;
+  --panel: #581122;
+  --gold: #F0CD91;
+  --eyebrow: #815123;
+  --ink: #2B1B1D;
+  --muted: #604E4E;
+  --line: #E7D8CF;
+  --chip: #F0E3D8;
+  --rule-dark: #986274;
+  --light: #F5E5E2;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #1A0E10;
-    --surface: #251518;
-    --crimson: #F0C7A8;
-    --red: #E0525F;
-    --gold: #D8B26E;
-    --ink: #F6E9E4;
-    --muted: #B9A39F;
-    --line: #4A2A2F;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #1A0E10;
-  --surface: #251518;
-  --crimson: #F0C7A8;
-  --red: #E0525F;
-  --gold: #D8B26E;
-  --ink: #F6E9E4;
-  --muted: #B9A39F;
-  --line: #4A2A2F;
-  color-scheme: dark;
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
-}
-a { color: var(--red); }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+a { color: var(--crimson); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--eyebrow); margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 47px; color: var(--crimson); margin: 0; }
+.intro { font-size: 17px; line-height: 25px; color: var(--muted); margin: 0; }
+.btn { display: inline-block; padding: 13px 19px; border-radius: 5px; font-weight: 600; font-size: 15px; text-decoration: none; line-height: 22px; }
+.btn-primary { background: var(--crimson); color: #fff; }
+.btn-ghost { border: 1px solid var(--crimson); color: var(--crimson); }
+.btn-gold { background: var(--gold); color: var(--panel); }
 
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.accent { height: 4px; background: var(--crimson); }
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 17px 80px; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 31px; color: var(--crimson); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.nav a { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; }
+.nav .pill { background: var(--paper); color: var(--crimson); padding: 9px 15px; border-radius: 5px; }
 
-.ribbon {
-  height: 6px;
-  background: linear-gradient(90deg, var(--crimson), var(--red) 40%, var(--gold) 50%, var(--red) 60%, var(--crimson));
-}
+.hero { display: flex; align-items: center; gap: 76px; padding: 68px 80px; }
+.hero-copy { width: 588px; max-width: 100%; display: flex; flex-direction: column; gap: 24px; flex-shrink: 0; }
+.hero-copy .intro-block { display: flex; flex-direction: column; gap: 14px; }
+.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: 60px; line-height: 63px; letter-spacing: -1.5px; color: var(--crimson); margin: 0; }
+.hero .lead { font-size: 18px; line-height: 28px; color: var(--muted); margin: 0; max-width: 517px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.process { flex: 1; background: var(--panel); border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+.process .label { font-size: 12px; font-weight: 600; letter-spacing: 1.7px; color: var(--gold); margin: 0; }
+.process h2 { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 39px; color: #fff; margin: 0; }
+.step { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule-dark); }
+.step .num { font-size: 13px; font-weight: 600; line-height: 21px; color: var(--gold); min-width: 20px; }
+.step h3 { font-size: 16px; font-weight: 600; line-height: 22px; color: #fff; margin: 0; }
+.step p { font-size: 14px; line-height: 19px; color: var(--light); margin: 2px 0 0; }
 
-header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
-header.top .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px;
-}
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--crimson); }
-.brand img { height: 46px; width: auto; display: block; }
-.brand span {
-  font-family: var(--font-display); font-weight: 700; font-size: 18px;
-  letter-spacing: 0.04em;
-}
-nav.menu { display: flex; gap: 22px; flex-wrap: wrap; }
-nav.menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
-nav.menu a:hover { color: var(--red); }
+.section { padding: 60px 80px; }
+.section.white { background: var(--white); }
+.section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 
-.hero-band {
-  background:
-    radial-gradient(circle at 85% 20%, rgba(201, 165, 90, 0.16), transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(179, 18, 42, 0.07), transparent 50%);
-}
-.hero {
-  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
-  padding: 64px 20px 56px;
-}
-.eyebrow {
-  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--gold); font-weight: 600; margin: 0 0 16px;
-}
-.hero h1 {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12;
-  color: var(--crimson); margin: 0 0 20px; text-wrap: balance;
-}
-.hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
-.hero-art {
-  background: var(--surface); border: 1px solid var(--gold); border-radius: 10px;
-  padding: 18px; box-shadow: 0 18px 40px -22px rgba(122, 12, 30, 0.45);
-}
-.hero-art img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.services { display: flex; gap: 16px; }
+.service { flex: 1; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 22px 21px; display: flex; flex-direction: column; gap: 12px; min-height: 248px; }
+.service .num { font-size: 13px; font-weight: 600; letter-spacing: 1.2px; color: var(--eyebrow); margin: 0; }
+.service h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 25px; color: var(--crimson); margin: 0; min-height: 50px; }
+.service p { font-size: 15px; line-height: 22px; color: var(--muted); margin: 0; }
 
-.btn {
-  display: inline-block; background: var(--red); color: #fff;
-  padding: 12px 22px; border-radius: 4px; text-decoration: none;
-  font-weight: 600; font-size: 15px; border: 1px solid var(--red);
-}
-.btn.ghost {
-  background: transparent; color: var(--crimson);
-  border: 1px solid var(--gold); margin-left: 10px;
-}
-.btn:hover { filter: brightness(1.08); }
-.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--crimson); }
+.checklist-wrap { display: flex; gap: 58px; align-items: flex-start; }
+.checklist-intro { width: 343px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+.checklist { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.check-item { display: flex; gap: 15px; padding: 13px 0; border-top: 1px solid var(--line); }
+.check-item:last-child { border-bottom: 1px solid var(--line); }
+.chip { background: var(--chip); color: var(--crimson); font-size: 13px; font-weight: 600; line-height: 20px; padding: 3px 7px; border-radius: 4px; height: fit-content; }
+.check-item h3 { font-size: 17px; font-weight: 600; line-height: 23px; color: var(--ink); margin: 0; }
+.check-item p { font-size: 15px; line-height: 22px; color: var(--muted); margin: 2px 0 0; }
 
-section { padding: 60px 0; border-top: 1px solid var(--line); }
-section h2 {
-  font-family: var(--font-display); font-weight: 700; color: var(--crimson);
-  font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 10px; text-wrap: balance;
-}
-section .intro { color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
+.posts { display: flex; gap: 16px; }
+.post { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 286px; }
+.post .meta { font-size: 13px; font-weight: 600; color: var(--eyebrow); margin: 0; }
+.post h3 { font-family: var(--font-display); font-weight: 700; font-size: 23px; line-height: 27px; color: var(--crimson); margin: 10px 0 0; }
+.post p { font-size: 15px; line-height: 22px; color: var(--ink); margin: 10px 0 0; }
+.post .more { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; font-weight: 600; color: var(--crimson); text-decoration: none; }
 
-.services {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
-  counter-reset: svc;
-}
-.service {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: 26px 24px 24px; border-top: 3px solid var(--red);
-  counter-increment: svc;
-}
-.service::before {
-  content: "0" counter(svc);
-  display: block; font-family: var(--font-display); font-size: 0.95rem;
-  color: var(--gold); letter-spacing: 0.12em; margin-bottom: 14px; font-weight: 600;
-}
-.service h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--crimson); margin: 0 0 8px; }
-.service p { margin: 0; color: var(--muted); font-size: 15px; }
+.contact { background: var(--panel); padding: 52px 80px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.contact-main { width: 716px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.contact-main .eyebrow { color: var(--gold); }
+.contact-main h2 { font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 47px; color: #fff; margin: 0; }
+.contact-main .intro { color: var(--light); }
+.contact-details { display: flex; flex-direction: column; gap: 16px; padding-top: 12px; }
+.rule-dark { height: 1px; background: var(--rule-dark); }
+.manager { display: flex; align-items: center; gap: 14px; }
+.manager img { width: 62px; height: 62px; border-radius: 5px; object-fit: contain; background: #fff; }
+.manager h3 { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 31px; color: #fff; margin: 0; }
+.manager p { font-size: 16px; line-height: 23px; color: var(--light); margin: 3px 0 0; }
+.contact-row { display: flex; gap: 30px; flex-wrap: wrap; }
+.contact-row .label { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: var(--gold); margin: 0 0 5px; }
+.contact-row a { font-size: 16px; line-height: 23px; color: #fff; text-decoration: none; }
+.contact-row a:hover { text-decoration: underline; }
 
-.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; max-width: 70ch; }
-.checklist li {
-  display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start;
-}
-.checklist .tick {
-  width: 26px; height: 26px; background: var(--red); border: 2px solid var(--gold);
-  border-radius: 4px; margin-top: 2px; position: relative;
-}
-.checklist .tick::after {
-  content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px;
-  border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
-.checklist strong { display: block; color: var(--ink); }
-.checklist span { color: var(--muted); font-size: 15px; }
+.wechat { background: var(--paper); border-radius: 8px; padding: 22px 25px; width: 348px; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; flex-shrink: 0; }
+.wechat h3 { font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 32px; color: var(--crimson); margin: 0; }
+.wechat .wid { font-size: 16px; font-weight: 600; line-height: 23px; color: var(--muted); margin: 0; }
+.wechat img { width: 188px; height: 188px; border-radius: 3px; object-fit: contain; background: #fff; }
+.wechat .note { font-size: 14px; line-height: 20px; color: var(--muted); margin: 0; }
+.wechat a.btn { background: var(--crimson); color: #fff; padding: 10px 18px; }
 
-.posts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;
-}
-.post {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
-  border-left: 3px solid var(--gold);
-}
-.post .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.post p { margin: 0; font-size: 15px; }
-.post .more { margin-top: auto; font-size: 14px; font-weight: 600; }
+.footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 23px 80px; font-size: 14px; line-height: 20px; background: var(--paper); }
+.footer span { color: var(--muted); }
+.footer a { color: var(--crimson); font-weight: 600; text-decoration: none; }
 
-.contact {
-  background: linear-gradient(135deg, var(--crimson), #4A0712);
-  color: #FBF3F1; border-radius: 10px; padding: 40px;
-  display: flex; gap: 24px; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; border: 1px solid var(--gold);
+@media (max-width: 1100px) {
+  .hero, .checklist-wrap, .contact { flex-direction: column; align-items: stretch; gap: 40px; }
+  .hero-copy { width: auto; }
+  .services, .posts { flex-direction: column; }
+  .service, .post { min-height: 0; }
+  .wechat { width: auto; }
 }
-.contact h2 { color: #FBF3F1; margin-bottom: 8px; }
-.contact p { margin: 0; color: #E9D3CF; max-width: 46ch; }
-
-footer { border-top: 1px solid var(--gold); padding: 26px 0; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-footer a { color: var(--red); }
-
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 20px 40px; }
-  .hero-art { order: -1; max-width: 520px; }
-}
-@media (max-width: 560px) {
-  .brand img { height: 38px; }
-  .brand span { display: none; }
-  .btn.ghost { margin-left: 0; margin-top: 10px; display: inline-block; }
-  .contact { padding: 26px; }
+@media (max-width: 700px) {
+  .topbar, .section, .hero, .contact, .footer { padding-left: 20px; padding-right: 20px; }
+  .section, .hero, .contact { padding-top: 44px; padding-bottom: 44px; }
+  .hero h1 { font-size: 40px; line-height: 44px; letter-spacing: -0.8px; }
+  .h2, .contact-main h2 { font-size: 32px; line-height: 38px; }
+  .checklist-intro { width: auto; }
 }
 </style>
 </head>
 <body>
 
-<div class="ribbon" aria-hidden="true"></div>
+<div class="accent" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio">
-      <img src="logo.png" alt="MS Services China logo">
-      <span>MS Services China</span>
-    </a>
-    <nav class="menu" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#checklist">Checklist</a>
-      <a href="#posts">Posts</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<header class="topbar">
+  <a class="brand" href="#top">MS Services China</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#posts">Posts</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main>
-  <div class="hero-band" id="inicio">
-    <div class="wrap hero">
-      <div>
-        <p class="eyebrow">Sourcing &amp; import from China</p>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="intro-block">
+        <p class="eyebrow" style="letter-spacing:1.6px">Sourcing &amp; import from China</p>
         <h1>Import from China with verified suppliers.</h1>
-        <p class="lead">We find and check suppliers for your business, handle the communication with them, and support you through the import process. The goal is for your next order to be a good purchase, not an expensive surprise.</p>
-        <a class="btn" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Message us on Instagram</a>
-        <a class="btn ghost" href="#services">See services</a>
       </div>
-      <div class="hero-art">
-        <img src="logo.png" alt="MS Services China logo, a red lotus with the MS monogram above the words MS Services China">
+      <p class="lead">We find and check suppliers for your business, handle the communication with them, and support you through the import process. The goal is for your next order to be a good purchase, not an expensive surprise.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Message us on Instagram</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
       </div>
     </div>
-  </div>
 
-  <div class="wrap">
-    <section id="services">
-      <h2>What we do</h2>
+    <aside class="process" aria-label="Sourcing process">
+      <p class="label">THE SOURCING PROCESS</p>
+      <h2>From supplier search to import</h2>
+      <div class="step">
+        <span class="num">01</span>
+        <div><h3>Find suppliers</h3><p>Research factories for your product.</p></div>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <div><h3>Verify the manufacturer</h3><p>Check registration, pricing and terms.</p></div>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <div><h3>Get import guidance</h3><p>Get support from first order to ongoing operations.</p></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section white" id="services">
+    <div class="section-head">
+      <p class="eyebrow">01 / Services</p>
+      <h2 class="h2">What we do</h2>
       <p class="intro">We work from the first contact with a supplier through to guidance on importing.</p>
-      <div class="services">
-        <article class="service">
-          <h3>Sourcing and supplier research</h3>
-          <p>Guided research to find factories and suppliers for the products you want to bring in, including new product lines.</p>
-        </article>
-        <article class="service">
-          <h3>Supplier verification</h3>
-          <p>We confirm that the company is really a manufacturer, that its registration details match, and that the price and terms make sense.</p>
-        </article>
-        <article class="service">
-          <h3>Supplier communication</h3>
-          <p>We handle the conversation with Chinese suppliers, from quotes to negotiation, so nothing gets lost in translation or across time zones.</p>
-        </article>
-        <article class="service">
-          <h3>Import consulting</h3>
-          <p>Support for the import process and for your business in the Chinese market, from your first order to ongoing operations.</p>
-        </article>
-      </div>
-    </section>
+    </div>
+    <div class="services">
+      <article class="service">
+        <p class="num">01</p>
+        <h3>Sourcing and supplier research</h3>
+        <p>Guided research to find factories and suppliers for the products you want to bring in, including new product lines.</p>
+      </article>
+      <article class="service">
+        <p class="num">02</p>
+        <h3>Supplier verification</h3>
+        <p>We confirm that the company is really a manufacturer, that its registration details match, and that the price and terms make sense.</p>
+      </article>
+      <article class="service">
+        <p class="num">03</p>
+        <h3>Supplier communication</h3>
+        <p>We handle the conversation with Chinese suppliers, from quotes to negotiation, so nothing gets lost in translation or across time zones.</p>
+      </article>
+      <article class="service">
+        <p class="num">04</p>
+        <h3>Import consulting</h3>
+        <p>Support for the import process and for your business in the Chinese market, from your first order to ongoing operations.</p>
+      </article>
+    </div>
+  </section>
 
-    <section id="checklist">
-      <h2>Before your next order</h2>
-      <p class="intro">A practical summary of the points that often separate a good purchase from a problem.</p>
-      <ol class="checklist" style="padding-left:0">
-        <li><span class="tick" aria-hidden="true"></span><div><strong>Be wary of prices that are too low.</strong><span>If an offer seems too good to be true, investigate before going further.</span></div></li>
-        <li><span class="tick" aria-hidden="true"></span><div><strong>Confirm the company's details.</strong><span>Business registration, name and address should match each other and what the supplier tells you.</span></div></li>
-        <li><span class="tick" aria-hidden="true"></span><div><strong>Don't rush to pay.</strong><span>Safe business decisions don't depend on artificial deadlines.</span></div></li>
-        <li><span class="tick" aria-hidden="true"></span><div><strong>Ask for samples and inspect before shipment.</strong><span>Quality is checked with the product in hand, not only from photos.</span></div></li>
-        <li><span class="tick" aria-hidden="true"></span><div><strong>Calculate the full landed cost.</strong><span>Freight, duties, customs fees and surprises can completely change the math.</span></div></li>
+  <section class="section" id="checklist">
+    <div class="checklist-wrap">
+      <div class="checklist-intro">
+        <p class="eyebrow">02 / Buyer checklist</p>
+        <h2 class="h2">Before your next order</h2>
+        <p class="intro">A practical summary of the points that often separate a good purchase from a problem.</p>
+      </div>
+      <ol class="checklist" style="list-style:none;padding:0;margin:0">
+        <li class="check-item"><span class="chip">01</span><div><h3>Be wary of prices that are too low.</h3><p>If an offer seems too good to be true, investigate before going further.</p></div></li>
+        <li class="check-item"><span class="chip">02</span><div><h3>Confirm the company's details.</h3><p>Business registration, name and address should match each other and what the supplier tells you.</p></div></li>
+        <li class="check-item"><span class="chip">03</span><div><h3>Don't rush to pay.</h3><p>Safe business decisions don't depend on artificial deadlines.</p></div></li>
+        <li class="check-item"><span class="chip">04</span><div><h3>Ask for samples and inspect before shipment.</h3><p>Quality is checked with the product in hand, not only from photos.</p></div></li>
+        <li class="check-item"><span class="chip">05</span><div><h3>Calculate the full landed cost.</h3><p>Freight, duties, customs fees and surprises can completely change the math.</p></div></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="posts">
-      <h2>Recent posts</h2>
+  <section class="section white" id="posts">
+    <div class="section-head">
+      <p class="eyebrow">03 / From Instagram</p>
+      <h2 class="h2">Recent posts</h2>
       <p class="intro">Tips and behind-the-scenes from our work. Summaries of our original Instagram posts.</p>
-      <div class="posts">
-        <article class="post">
-          <div class="meta">Dec 9, 2026 · Reel</div>
-          <p>Not every supplier that calls itself a factory is actually a manufacturer. Three warning signs to check before you place an order: unbelievably low prices, inconsistent company information, and pressure to pay quickly.</p>
-          <a class="more" href="https://www.instagram.com/reel/DgvSb4_yFmy/" target="_blank" rel="noopener">Watch on Instagram →</a>
-        </article>
-        <article class="post">
-          <div class="meta">Dec 9, 2026 · Reel</div>
-          <p>The cheapest supplier isn't always the smartest choice. Hidden shipping costs, uneven quality and unexpected fees can turn a good deal into an expensive mistake. Verify your supplier, request samples and calculate the final cost.</p>
-          <a class="more" href="https://www.instagram.com/reel/Dgu93KoIe_0/" target="_blank" rel="noopener">Watch on Instagram →</a>
-        </article>
-        <article class="post">
-          <div class="meta">Dec 9, 2026 · Reel</div>
-          <p>Business opportunities in China start with the right connections. We help companies find suppliers, research trending products and understand the import process.</p>
-          <a class="more" href="https://www.instagram.com/reel/Dgt9VhNBq40/" target="_blank" rel="noopener">Watch on Instagram →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact">
+    </div>
+    <div class="posts">
+      <article class="post">
         <div>
-          <h2>Let's talk about your project</h2>
-          <p>Tell us what you want to import and we'll show you where to start. Contact is through Instagram.</p>
+          <p class="meta">Dec 9, 2026 · Reel</p>
+          <h3>Three supplier red flags</h3>
+          <p>Not every supplier that calls itself a factory is actually a manufacturer. Three warning signs to check before you place an order: unbelievably low prices, inconsistent company information, and pressure to pay quickly.</p>
         </div>
-        <a class="btn gold" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Send a message on Instagram</a>
+        <a class="more" href="https://www.instagram.com/reel/DgvSb4_yFmy/" target="_blank" rel="noopener">Watch on Instagram →</a>
+      </article>
+      <article class="post">
+        <div>
+          <p class="meta">Dec 9, 2026 · Reel</p>
+          <h3>The real cost of a cheap quote</h3>
+          <p>The cheapest supplier isn't always the smartest choice. Hidden shipping costs, uneven quality and unexpected fees can turn a good deal into an expensive mistake. Verify your supplier, request samples and calculate the final cost.</p>
+        </div>
+        <a class="more" href="https://www.instagram.com/reel/Dgu93KoIe_0/" target="_blank" rel="noopener">Watch on Instagram →</a>
+      </article>
+      <article class="post">
+        <div>
+          <p class="meta">Dec 9, 2026 · Reel</p>
+          <h3>Finding the right suppliers</h3>
+          <p>Business opportunities in China start with the right connections. We help companies find suppliers, research trending products and understand the import process.</p>
+        </div>
+        <a class="more" href="https://www.instagram.com/reel/Dgt9VhNBq40/" target="_blank" rel="noopener">Watch on Instagram →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-main">
+      <p class="eyebrow">04 / Get in touch</p>
+      <h2>Let's talk about your project</h2>
+      <p class="intro">Tell us what you want to import and we'll show you where to start.</p>
+      <div class="contact-details">
+        <div class="rule-dark"></div>
+        <div class="manager">
+          <img src="logo.png" alt="MS Services China logo">
+          <div>
+            <h3>Meriem Sridji</h3>
+            <p>Manager · Business consulting · Chinese translation · Supplier sourcing</p>
+          </div>
+        </div>
+        <div class="rule-dark"></div>
+        <div class="contact-row">
+          <div>
+            <p class="label">EMAIL</p>
+            <a href="mailto:mservices.china@gmail.com">mservices.china@gmail.com</a>
+          </div>
+          <div>
+            <p class="label">PHONE</p>
+            <a href="tel:+8618218359234">+86 182 1835 9234</a>
+          </div>
+          <div>
+            <p class="label">INSTAGRAM</p>
+            <a href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">@mservice_china</a>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn-gold" href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">Send a message on Instagram</a>
+        </div>
       </div>
-    </section>
-  </div>
+    </div>
+
+    <div class="wechat">
+      <h3>Connect on WeChat</h3>
+      <p class="wid">WeChat ID: meriem2000</p>
+      <img src="wechat-qr.png" alt="WeChat QR code to add Meriem Sridji">
+      <p class="note">Scan with WeChat to add Meriem.</p>
+      <a class="btn" href="https://u.wechat.com/kD9rOAItkctaNKnEsE7BAtA?s=2" target="_blank" rel="noopener">Open in WeChat ↗</a>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 MS Services China</span>
-    <a href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">@mservice_china</a>
-  </div>
+<footer class="footer">
+  <span>© 2026 MS Services China</span>
+  <a href="https://www.instagram.com/mservice_china/" target="_blank" rel="noopener">@mservice_china</a>
 </footer>
 
 </body>

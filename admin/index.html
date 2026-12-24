@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Painel administrativo · MS Services China</title>
+<meta name="claude:search" content="Protótipo do painel administrativo da MS Services China para gerenciar clientes, projetos, atualizações por etapa e amostras com fotos. Dados de exemplo, sem salvamento. Parece um painel de gestão com lista de clientes e formulários.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF4ED; --white: #FFFFFF; --crimson: #70162C; --panel: #581122;
+  --gold: #F0CD91; --eyebrow: #815123; --ink: #2B1B1D; --muted: #604E4E;
+  --line: #E7D8CF; --chip: #F0E3D8; --done: #2F6B4F; --danger: #9B2C2C;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.accent { height: 4px; background: var(--crimson); }
+.demo-banner { background: var(--gold); color: var(--panel); text-align: center; font-size: 13px; font-weight: 600; padding: 8px 16px; }
+
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--crimson); }
+.badge { font-size: 12px; font-weight: 600; color: var(--eyebrow); letter-spacing: 1.2px; text-transform: uppercase; }
+
+.layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 90px); }
+aside { background: var(--white); border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+main { padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--eyebrow); margin: 0 0 6px; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--crimson); margin: 0; }
+h1 { font-size: 30px; line-height: 36px; }
+h2 { font-size: 22px; line-height: 28px; margin-bottom: 12px; }
+h3 { font-size: 17px; line-height: 22px; color: var(--ink); font-family: var(--font-body); font-weight: 600; }
+.muted { color: var(--muted); font-size: 14px; margin: 0; }
+
+.client-btn { text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+.client-btn:hover { background: var(--paper); }
+.client-btn.active { border-color: var(--crimson); background: #FBF3F0; }
+.client-btn strong { display: block; font-weight: 600; }
+.client-btn span { font-size: 13px; color: var(--muted); }
+
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stage-block { border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stage-block h3 { color: var(--crimson); font-family: var(--font-display); font-size: 18px; }
+.project { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); cursor: pointer; }
+.project.active { border-color: var(--crimson); background: #FBF3F0; }
+.project p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+label { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+input, textarea, select { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--ink); }
+textarea { min-height: 70px; resize: vertical; }
+.btn { background: var(--crimson); color: #fff; border: none; border-radius: 5px; padding: 9px 16px; font: 600 14px var(--font-body); cursor: pointer; align-self: flex-start; }
+.btn-ghost { background: none; border: 1px solid var(--crimson); color: var(--crimson); border-radius: 5px; padding: 8px 14px; font: 600 13px var(--font-body); cursor: pointer; }
+.btn-danger { background: none; border: 1px solid var(--danger); color: var(--danger); border-radius: 5px; padding: 6px 10px; font: 600 12px var(--font-body); cursor: pointer; white-space: nowrap; height: fit-content; }
+
+.stage-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.stage-picker button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--font-body); cursor: pointer; color: var(--ink); }
+.stage-picker button.on { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+.item p { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
+.item .meta { font-size: 12px; color: var(--eyebrow); font-weight: 600; }
+.thumb { width: 84px; height: 64px; border-radius: 4px; object-fit: cover; background: var(--chip); flex-shrink: 0; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; margin: 0; }
+.tag { font-size: 12px; background: var(--chip); color: var(--crimson); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { border-right: none; border-bottom: 1px solid var(--line); }
+  .grid2, .stage-grid { grid-template-columns: 1fr; }
+  main { padding: 20px 16px 40px; }
+}
+</style>
+</head>
+<body>
+<div class="accent" aria-hidden="true"></div>
+<div class="demo-banner">Protótipo com dados de exemplo. Nada é salvo e não há login ainda.</div>
+
+<header class="topbar">
+  <span class="brand">MS Services China · Painel</span>
+  <span class="badge">Administrador</span>
+</header>
+
+<div class="layout">
+  <aside>
+    <p class="eyebrow">Clientes</p>
+    <div id="client-list" class="list"></div>
+    <form id="new-client" style="margin-top:8px">
+      <label>Nome do cliente<input name="name" required></label>
+      <label>E-mail (login)<input name="email" type="email" required></label>
+      <button class="btn" type="submit">Adicionar cliente</button>
+    </form>
+  </aside>
+
+  <main id="workspace"></main>
+</div>
+
+<script>
+// Dados de exemplo. Depois virão do Supabase, com login de administrador.
+// Cada atualização pertence a uma etapa (stage: índice de 0 a 3).
+const STAGES = ["Busca de fornecedores", "Verificação", "Amostras", "Decisão e pedido"];
+const state = {
+  selectedClient: 0,
+  selectedProject: 0,
+  pending: null, // item aguardando confirmação de remoção, ex.: "samples:1"
+  clients: [
+    { name: "Carla Mendes", email: "carla@exemplo.com", projects: [
+      { name: "Luminárias de LED para varejo", summary: "Busca e verificação de fornecedores.", stage: 2, status: "em andamento",
+        updates: [
+          { date: "02/12/2026", title: "Pesquisa iniciada", body: "9 fábricas levantadas.", stage: 0 },
+          { date: "10/12/2026", title: "Verificação concluída em duas fábricas", body: "Registro e endereço confirmados.", stage: 1 },
+          { date: "18/12/2026", title: "Amostras enviadas pelo fornecedor", body: "Duas fábricas enviaram amostras.", stage: 2 }
+        ],
+        samples: [
+          { name: "Modelo A · branco 12W", date: "18/12/2026", notes: "Bom acabamento. Testar driver.", photo: "" },
+          { name: "Modelo B · preto 18W", date: "18/12/2026", notes: "Mais pesado que o esperado.", photo: "" }
+        ] }
+    ]},
+    { name: "Rafael Souza", email: "rafael@exemplo.com", projects: [
+      { name: "Utensílios de cozinha", summary: "Pesquisa inicial de fábricas.", stage: 0, status: "em andamento", updates: [], samples: [] }
+    ]}
+  ]
+};
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const today = () => new Date().toLocaleDateString("pt-BR");
+const client = () => state.clients[state.selectedClient];
+const project = () => client()?.projects[state.selectedProject];
+
+// Botão de remover com confirmação em dois cliques (alert() não funciona no preview).
+const removeBtn = (kind, i) => {
+  const armed = state.pending === kind + ":" + i;
+  return `<button class="btn-danger" onclick="removeItem('${kind}', ${i})">${armed ? "Confirmar?" : "Remover"}</button>`;
+};
+
+function renderClients() {
+  document.getElementById("client-list").innerHTML = state.clients.map((c, i) => `
+    <button class="client-btn ${i === state.selectedClient ? "active" : ""}" onclick="selectClient(${i})">
+      <strong>${esc(c.name)}</strong><span>${c.projects.length} projeto(s) · ${esc(c.email)}</span>
+    </button>`).join("");
+}
+
+// Bloco de uma etapa: mostra só as atualizações dela e tem seu próprio formulário.
+function stageBlock(p, si) {
+  const items = p.updates.map((u, idx) => ({ u, idx })).filter((x) => x.u.stage === si);
+  return `
+    <div class="stage-block">
+      <h3>${si + 1}. ${esc(STAGES[si])}</h3>
+      <div class="list">
+        ${items.length ? items.map(({ u, idx }) => `
+          <div class="item">
+            <div><span class="meta">${esc(u.date)}</span><h3 style="font-size:15px">${esc(u.title)}</h3><p>${esc(u.body)}</p></div>
+            ${removeBtn("updates", idx)}
+          </div>`).join("") : '<p class="empty">Nenhuma atualização nesta etapa.</p>'}
+      </div>
+      <form onsubmit="addUpdate(event, ${si})">
+        <label>Título<input name="title" required></label>
+        <label>Texto<textarea name="body"></textarea></label>
+        <button class="btn" type="submit">Publicar nesta etapa</button>
+      </form>
+    </div>`;
+}
+
+function renderWorkspace() {
+  const c = client();
+  const ws = document.getElementById("workspace");
+  if (!c) { ws.innerHTML = '<p class="empty">Adicione um cliente para começar.</p>'; return; }
+
+  const projects = c.projects.length
+    ? c.projects.map((p, i) => `
+      <div class="project ${i === state.selectedProject ? "active" : ""}" onclick="selectProject(${i})">
+        <div><h3>${esc(p.name)}</h3><p>${esc(STAGES[p.stage])} · ${esc(p.status)}</p></div>
+        <span class="tag">${p.stage + 1}/${STAGES.length}</span>
+      </div>`).join("")
+    : '<p class="empty">Este cliente ainda não tem projetos.</p>';
+
+  const p = project();
+  const detail = p ? `
+    <section class="card">
+      <p class="eyebrow">Projeto</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <h2>${esc(p.name)}</h2>
+        ${removeBtn("project", state.selectedProject)}
+      </div>
+      <p class="muted">${esc(p.summary)}</p>
+      <h3 style="margin:18px 0 8px">Etapa atual do projeto</h3>
+      <div class="stage-picker">
+        ${STAGES.map((s, i) => `<button class="${i === p.stage ? "on" : ""}" onclick="setStage(${i})">${i + 1}. ${esc(s)}</button>`).join("")}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Atualizações por etapa</h2>
+      <p class="muted" style="margin-bottom:16px">Cada etapa tem suas próprias atualizações, independentes das outras.</p>
+      <div class="stage-grid">
+        ${STAGES.map((_, si) => stageBlock(p, si)).join("")}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Amostras</h2>
+      <div class="list" style="margin-bottom:16px">
+        ${p.samples.length ? p.samples.map((s, i) => `
+          <div class="item">
+            ${s.photo ? `<img class="thumb" src="${s.photo}" alt="">` : '<div class="thumb"></div>'}
+            <div style="flex:1"><span class="meta">${esc(s.date)}</span><h3>${esc(s.name)}</h3><p>${esc(s.notes)}</p></div>
+            ${removeBtn("samples", i)}
+          </div>`).join("")
+        : '<p class="empty">Nenhuma amostra ainda.</p>'}
+      </div>
+      <form onsubmit="addSample(event)">
+        <label>Nome da amostra<input name="name" required></label>
+        <label>Observações<textarea name="notes"></textarea></label>
+        <label>Foto<input name="photo" type="file" accept="image/*"></label>
+        <button class="btn" type="submit">Adicionar amostra</button>
+      </form>
+    </section>` : `
+    <section class="card">
+      <h2>Novo projeto para ${esc(c.name)}</h2>
+      <form onsubmit="addProject(event)">
+        <label>Nome do projeto<input name="name" required></label>
+        <label>Resumo<textarea name="summary"></textarea></label>
+        <button class="btn" type="submit">Criar projeto</button>
+      </form>
+    </section>`;
+
+  ws.innerHTML = `
+    <div>
+      <p class="eyebrow">Cliente</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <h1>${esc(c.name)}</h1>
+        ${removeBtn("client", state.selectedClient)}
+      </div>
+      <p class="muted">${esc(c.email)}</p>
+    </div>
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0">Projetos</h2>
+        <button class="btn-ghost" onclick="newProjectForm()">+ Novo projeto</button>
+      </div>
+      <div class="list">${projects}</div>
+    </section>
+    ${detail}`;
+}
+
+// Qualquer ação que não seja remover desarma a confirmação pendente.
+function render(keep = false) {
+  if (!keep) state.pending = null;
+  renderClients();
+  renderWorkspace();
+}
+function selectClient(i) { state.selectedClient = i; state.selectedProject = 0; render(); }
+function selectProject(i) { state.selectedProject = i; render(); }
+function newProjectForm() { state.selectedProject = -1; render(); }
+function setStage(i) { project().stage = i; render(); }
+
+function removeItem(kind, i) {
+  const key = kind + ":" + i;
+  if (state.pending !== key) { state.pending = key; render(true); return; }
+  state.pending = null;
+  if (kind === "client") {
+    state.clients.splice(i, 1);
+    state.selectedClient = Math.max(0, i - 1);
+    state.selectedProject = 0;
+  } else if (kind === "project") {
+    client().projects.splice(i, 1);
+    state.selectedProject = 0;
+  } else {
+    project()[kind].splice(i, 1);
+  }
+  render();
+}
+
+function addUpdate(e, stage) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  project().updates.push({ date: today(), title: f.get("title"), body: f.get("body"), stage });
+  render();
+}
+
+function addSample(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const file = f.get("photo");
+  const add = (photo) => { project().samples.unshift({ name: f.get("name"), date: today(), notes: f.get("notes"), photo }); render(); };
+  if (file && file.size) {
+    const reader = new FileReader();
+    reader.onload = () => add(reader.result);
+    reader.readAsDataURL(file);
+  } else add("");
+}
+
+function addProject(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  client().projects.push({ name: f.get("name"), summary: f.get("summary"), stage: 0, status: "em andamento", updates: [], samples: [] });
+  state.selectedProject = client().projects.length - 1;
+  render();
+}
+
+document.getElementById("new-client").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  state.clients.push({ name: f.get("name"), email: f.get("email"), projects: [] });
+  state.selectedClient = state.clients.length - 1;
+  state.selectedProject = -1;
+  e.target.reset();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

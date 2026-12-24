@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Client portal · MS Services China</title>
+<meta name="claude:search" content="Preview of the MS Services China client portal, showing the progress of a product sourcing project, updates and sample photos. Sample data. Looks like a project tracking page with stages, a timeline and a photo gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF4ED; --white: #FFFFFF; --crimson: #70162C; --panel: #581122;
+  --gold: #F0CD91; --eyebrow: #815123; --ink: #2B1B1D; --muted: #604E4E;
+  --line: #E7D8CF; --chip: #F0E3D8; --done: #2F6B4F;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.accent { height: 4px; background: var(--crimson); }
+.demo-banner { background: var(--gold); color: var(--panel); text-align: center; font-size: 13px; font-weight: 600; padding: 8px 16px; }
+
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--crimson); text-decoration: none; }
+.user { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
+.btn-ghost { border: 1px solid var(--crimson); color: var(--crimson); background: none; padding: 8px 14px; border-radius: 5px; font: 600 14px var(--font-body); cursor: pointer; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-direction: column; gap: 40px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--eyebrow); margin: 0 0 8px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 46px; color: var(--crimson); margin: 0; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--crimson); margin: 0 0 16px; }
+.lead { color: var(--muted); font-size: 17px; margin: 12px 0 0; max-width: 680px; }
+
+/* Stages */
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stage { padding: 18px 18px 20px; border-right: 1px solid var(--line); }
+.stage:last-child { border-right: none; }
+.stage .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+.stage.done .dot { background: var(--done); border-color: var(--done); color: #fff; }
+.stage.current .dot { border-color: var(--crimson); color: var(--crimson); }
+.stage.current { background: #FBF3F0; }
+.stage h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.stage p { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Updates */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.update { position: relative; padding: 0 0 26px 24px; }
+.update::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); }
+.update .date { font-size: 13px; font-weight: 600; color: var(--eyebrow); margin: 0; }
+.update h3 { font-size: 18px; font-weight: 600; margin: 4px 0 6px; }
+.update p { margin: 0; color: var(--ink); }
+
+/* Samples */
+.samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.sample { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sample svg { display: block; width: 100%; height: 170px; background: var(--chip); }
+.sample .body { padding: 14px 16px 16px; }
+.sample h3 { font-family: var(--font-display); font-size: 19px; margin: 0 0 4px; color: var(--crimson); }
+.sample .meta { font-size: 13px; color: var(--eyebrow); font-weight: 600; margin: 0 0 8px; }
+.sample p { font-size: 14px; color: var(--muted); margin: 0; }
+
+.empty { color: var(--muted); font-style: italic; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.tab { background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px; font: 600 14px var(--font-body); color: var(--muted); cursor: pointer; }
+.tab:hover { color: var(--crimson); }
+.tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
+.tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px; }
+
+@media (max-width: 800px) {
+  .topbar { padding: 14px 20px; }
+  main { padding: 28px 16px 48px; }
+  h1 { font-size: 30px; line-height: 36px; }
+  .stages { grid-template-columns: 1fr 1fr; }
+  .stage:nth-child(2) { border-right: none; }
+  .stage:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<div class="accent" aria-hidden="true"></div>
+<div class="demo-banner">Preview with sample data. The Supabase connection has not been set up yet.</div>
+
+<header class="topbar">
+  <a class="brand" href="/">MS Services China</a>
+  <div class="user">
+    <span id="client-email">client@example.com</span>
+    <button class="btn-ghost" type="button">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <p class="eyebrow">Your project</p>
+    <h1 id="project-name">Product research</h1>
+    <p class="lead" id="project-summary"></p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Progress</p>
+    <h2>Where we are</h2>
+    <div class="stages" id="stages"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Updates</p>
+    <h2>By stage</h2>
+    <div class="tabs" role="tablist" id="stage-tabs"></div>
+    <div id="updates" role="tabpanel"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Samples</p>
+    <h2>Photos and notes</h2>
+    <div class="samples" id="samples"></div>
+  </section>
+</main>
+
+<footer>© 2026 MS Services China · Questions: mservices.china@gmail.com</footer>
+
+<script>
+// Sample data. Later this will be loaded from Supabase, following the access rules.
+const demo = {
+  client: "client@example.com",
+  project: {
+    name: "LED luminaires for retail",
+    summary: "Tracking the supplier search and verification for the new luminaire line.",
+    stageIndex: 2
+  },
+  stages: [
+    { title: "Supplier search", text: "Factories researched" },
+    { title: "Verification", text: "Registration, pricing and terms" },
+    { title: "Samples", text: "Receiving and inspection" },
+    { title: "Decision and order", text: "Choice and first order" }
+  ],
+  updates: [
+    { date: "Dec 18, 2026", title: "Samples shipped by the supplier", body: "Two factories have sent samples. We are waiting to inspect the packaging.", stage: 2 },
+    { date: "Dec 10, 2026", title: "Verification completed for two factories", body: "We confirmed registration and address for both companies. One was dropped due to inconsistencies.", stage: 1 },
+    { date: "Dec 2, 2026", title: "Research started", body: "We identified 9 factories with capacity for the requested model.", stage: 0 }
+  ],
+  samples: [
+    { name: "Model A · white 12W", date: "Dec 18, 2026", notes: "Good finish. Test driver durability under continuous use." },
+    { name: "Model B · black 18W", date: "Dec 18, 2026", notes: "Heavier than expected. Confirm freight cost with the supplier." },
+    { name: "Model C · gold 9W", date: "Dec 19, 2026", notes: "Colour matches the reference. Packaging needs reinforcement." }
+  ]
+};
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Placeholder image (SVG) until real photos are available.
+const placeholder = (i) => `
+<svg viewBox="0 0 300 170" role="img" aria-label="Sample photo placeholder">
+  <rect width="300" height="170" fill="#F0E3D8"/>
+  <circle cx="150" cy="80" r="${36 + i * 4}" fill="#F0CD91" opacity="0.8"/>
+  <rect x="${110 + i * 10}" y="118" width="80" height="14" rx="3" fill="#70162C" opacity="0.35"/>
+</svg>`;
+
+document.getElementById("client-email").textContent = demo.client;
+document.getElementById("project-name").textContent = demo.project.name;
+document.getElementById("project-summary").textContent = demo.project.summary;
+
+document.getElementById("stages").innerHTML = demo.stages.map((s, i) => {
+  const cls = i < demo.project.stageIndex ? "done" : i === demo.project.stageIndex ? "current" : "";
+  const mark = i < demo.project.stageIndex ? "✓" : String(i + 1).padStart(2, "0");
+  return `<div class="stage ${cls}"><div class="dot">${mark}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`;
+}).join("");
+
+// One tab per stage. The tab opens on the project's current stage.
+let activeStage = demo.project.stageIndex;
+
+function showStage(i) {
+  activeStage = i;
+  renderUpdates();
+}
+
+function renderUpdates() {
+  document.getElementById("stage-tabs").innerHTML = demo.stages.map((s, i) => {
+    const count = demo.updates.filter((u) => u.stage === i).length;
+    const on = i === activeStage;
+    return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStage(${i})">${i + 1}. ${esc(s.title)}<span class="count">${count}</span></button>`;
+  }).join("");
+
+  const items = demo.updates.filter((u) => u.stage === activeStage);
+  document.getElementById("updates").innerHTML = items.length
+    ? `<ol class="timeline">${items.map((u) => `<li class="update"><p class="date">${esc(u.date)}</p><h3>${esc(u.title)}</h3><p>${esc(u.body)}</p></li>`).join("")}</ol>`
+    : '<p class="empty">No updates for this stage yet.</p>';
+}
+
+renderUpdates();
+
+const samp = document.getElementById("samples");
+samp.innerHTML = demo.samples.length
+  ? demo.samples.map((s, i) => `<article class="sample">${placeholder(i)}<div class="body"><h3>${esc(s.name)}</h3><p class="meta">Received ${esc(s.date)}</p><p>${esc(s.notes)}</p></div></article>`).join("")
+  : '<p class="empty">No samples added yet.</p>';
+</script>
+</body>
+</html>

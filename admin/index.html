@@ -18,6 +18,7 @@
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
 .accent { height: 4px; background: var(--crimson); }
@@ -70,6 +71,9 @@ textarea { min-height: 70px; resize: vertical; }
 .tab:hover { color: var(--crimson); }
 .tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
 .tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+.login-wrap { display: flex; justify-content: center; padding: 60px 16px; }
+.login-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+.login-card h2 { margin: 0; }
 .list { display: flex; flex-direction: column; gap: 10px; }
 .item { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
 .item p { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
@@ -88,14 +92,28 @@ textarea { min-height: 70px; resize: vertical; }
 </head>
 <body>
 <div class="accent" aria-hidden="true"></div>
-<div class="demo-banner">Protótipo com dados de exemplo. Nada é salvo e não há login ainda.</div>
+<div class="demo-banner">Protótipo com dados de exemplo. Nada é salvo ainda.</div>
 
 <header class="topbar">
   <span class="brand">MS Services China · Painel</span>
-  <span class="badge">Administrador</span>
+  <span style="display:flex;gap:12px;align-items:center">
+    <span class="badge">Administrador</span>
+    <button id="logout" class="btn-ghost" type="button" hidden>Sair</button>
+  </span>
 </header>
 
-<div class="layout">
+<section id="login" class="login-wrap">
+  <form id="login-form" class="card login-card">
+    <p class="eyebrow">Acesso restrito</p>
+    <h2>Entrar no painel</h2>
+    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+    <label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p id="login-msg" class="muted" role="status"></p>
+  </form>
+</section>
+
+<div class="layout" id="app" hidden>
   <aside>
     <p class="eyebrow">Clientes</p>
     <div id="client-list" class="list"></div>
@@ -109,8 +127,9 @@ textarea { min-height: 70px; resize: vertical; }
   <main id="workspace"></main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-// Dados de exemplo. Depois virão do Supabase, com login de administrador.
+// Dados de exemplo. Depois virão do Supabase, já protegidos pelo login de administrador.
 // Cada atualização pertence a uma etapa (stage: índice de 0 a 3).
 const STAGES = ["Busca de fornecedores", "Verificação", "Amostras", "Decisão e pedido"];
 const state = {
@@ -330,7 +349,53 @@ document.getElementById("new-client").addEventListener("submit", (e) => {
   render();
 });
 
-render();
+// ---- Login ----
+// A chave pública (publishable) pode ficar no site. Nunca use a service_role aqui.
+const SUPABASE_URL = "https://jxgxhqbineyooccyobph.supabase.co";
+const SUPABASE_KEY = "sb_publishable_647nS5Gjt4ubqwqgwQt3gw_9Qls2OKm";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loginEl = document.getElementById("login");
+const appEl = document.getElementById("app");
+const logoutBtn = document.getElementById("logout");
+const loginMsg = document.getElementById("login-msg");
+
+function showLogin(msg) {
+  if (msg) loginMsg.textContent = msg;
+  loginEl.hidden = false;
+  appEl.hidden = true;
+  logoutBtn.hidden = true;
+}
+
+// Só entra no painel quem tem linha na tabela admins.
+async function enterIfAdmin(session) {
+  const { data, error } = await sb.from("admins").select("user_id").eq("user_id", session.user.id);
+  if (error || !data || data.length === 0) {
+    await sb.auth.signOut();
+    showLogin("Esta conta não tem acesso de administrador.");
+    return;
+  }
+  loginMsg.textContent = "";
+  loginEl.hidden = true;
+  appEl.hidden = false;
+  logoutBtn.hidden = false;
+  render();
+}
+
+sb.auth.onAuthStateChange((_event, session) => {
+  if (session) enterIfAdmin(session);
+  else showLogin();
+});
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  loginMsg.textContent = "Entrando...";
+  const { error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
+  if (error) loginMsg.textContent = "E-mail ou senha incorretos.";
+});
+
+logoutBtn.addEventListener("click", () => sb.auth.signOut());
 </script>
 </body>
 </html>

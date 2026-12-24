@@ -65,6 +65,11 @@ textarea { min-height: 70px; resize: vertical; }
 .stage-picker button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--font-body); cursor: pointer; color: var(--ink); }
 .stage-picker button.on { background: var(--crimson); border-color: var(--crimson); color: #fff; }
 
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.tab { background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px; font: 600 14px var(--font-body); color: var(--muted); cursor: pointer; }
+.tab:hover { color: var(--crimson); }
+.tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
+.tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
 .list { display: flex; flex-direction: column; gap: 10px; }
 .item { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
 .item p { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
@@ -112,6 +117,7 @@ const state = {
   selectedClient: 0,
   selectedProject: 0,
   pending: null, // item aguardando confirmação de remoção, ex.: "samples:1"
+  stageTab: 0, // aba de etapa aberta na seção de atualizações
   clients: [
     { name: "Carla Mendes", email: "carla@exemplo.com", projects: [
       { name: "Luminárias de LED para varejo", summary: "Busca e verificação de fornecedores.", stage: 2, status: "em andamento",
@@ -154,7 +160,6 @@ function stageBlock(p, si) {
   const items = p.updates.map((u, idx) => ({ u, idx })).filter((x) => x.u.stage === si);
   return `
     <div class="stage-block">
-      <h3>${si + 1}. ${esc(STAGES[si])}</h3>
       <div class="list">
         ${items.length ? items.map(({ u, idx }) => `
           <div class="item">
@@ -201,9 +206,14 @@ function renderWorkspace() {
     <section class="card">
       <h2>Atualizações por etapa</h2>
       <p class="muted" style="margin-bottom:16px">Cada etapa tem suas próprias atualizações, independentes das outras.</p>
-      <div class="stage-grid">
-        ${STAGES.map((_, si) => stageBlock(p, si)).join("")}
+      <div class="tabs" role="tablist">
+        ${STAGES.map((s, si) => {
+          const count = p.updates.filter((u) => u.stage === si).length;
+          const on = si === state.stageTab;
+          return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStageTab(${si})">${si + 1}. ${esc(s)}<span class="count">${count}</span></button>`;
+        }).join("")}
       </div>
+      ${stageBlock(p, state.stageTab)}
     </section>
 
     <section class="card">
@@ -258,8 +268,11 @@ function render(keep = false) {
   renderClients();
   renderWorkspace();
 }
-function selectClient(i) { state.selectedClient = i; state.selectedProject = 0; render(); }
-function selectProject(i) { state.selectedProject = i; render(); }
+// Ao abrir um projeto, a aba começa na etapa atual dele.
+function openStageTab() { state.stageTab = project()?.stage ?? 0; }
+function selectClient(i) { state.selectedClient = i; state.selectedProject = 0; openStageTab(); render(); }
+function selectProject(i) { state.selectedProject = i; openStageTab(); render(); }
+function showStageTab(i) { state.stageTab = i; render(); }
 function newProjectForm() { state.selectedProject = -1; render(); }
 function setStage(i) { project().stage = i; render(); }
 

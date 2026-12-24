@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Entrar · MS Services China</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF4ED; --white: #FFFFFF; --crimson: #70162C; --panel: #581122;
+  --gold: #F0CD91; --eyebrow: #815123; --ink: #2B1B1D; --muted: #604E4E; --line: #E7D8CF;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.accent { height: 4px; background: var(--crimson); }
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); padding: 16px 32px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--crimson); text-decoration: none; }
+.wrap { display: flex; justify-content: center; padding: 56px 16px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 28px; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--eyebrow); margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--crimson); margin: 0; }
+label { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+input { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 5px; }
+.btn { background: var(--crimson); color: #fff; border: none; border-radius: 5px; padding: 10px 16px; font: 600 14px var(--font-body); cursor: pointer; }
+.msg { color: var(--muted); font-size: 14px; margin: 0; min-height: 20px; }
+footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="accent" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="../">MS Services China</a></header>
+
+<main class="wrap">
+  <form id="login-form" class="card">
+    <p class="eyebrow">Acesso restrito</p>
+    <h1>Entrar</h1>
+    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+    <label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p id="msg" class="msg" role="status"></p>
+  </form>
+</main>
+
+<footer>© 2026 MS Services China</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/supabase.js"></script>
+<script>
+const msgEl = document.getElementById("msg");
+
+// Administrador vai para o painel; cliente vai para a área do cliente.
+async function routeByRole(userId) {
+  location.replace((await isAdmin(userId)) ? "../admin/" : "../cliente/");
+}
+
+// Quem já está logado não precisa entrar de novo.
+(async () => {
+  const user = await getUser();
+  if (user) routeByRole(user.id);
+})();
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  msgEl.textContent = "Entrando...";
+  const { data, error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
+  if (error) { msgEl.textContent = "E-mail ou senha incorretos."; return; }
+  routeByRole(data.user.id);
+});
+</script>
+</body>
+</html>

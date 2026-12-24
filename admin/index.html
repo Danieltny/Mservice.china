@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Painel administrativo · MS Services China</title>
-<meta name="claude:search" content="Protótipo do painel administrativo da MS Services China para gerenciar clientes, projetos, atualizações por etapa e amostras com fotos. Dados de exemplo, sem salvamento. Parece um painel de gestão com lista de clientes e formulários.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,10 +21,10 @@
 html, body { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
 .accent { height: 4px; background: var(--crimson); }
-.demo-banner { background: var(--gold); color: var(--panel); text-align: center; font-size: 13px; font-weight: 600; padding: 8px 16px; }
 
 .topbar { background: var(--white); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; gap: 16px; flex-wrap: wrap; }
 .brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--crimson); }
+.user { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
 .badge { font-size: 12px; font-weight: 600; color: var(--eyebrow); letter-spacing: 1.2px; text-transform: uppercase; }
 
 .layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 90px); }
@@ -46,10 +45,6 @@ h3 { font-size: 17px; line-height: 22px; color: var(--ink); font-family: var(--f
 .client-btn span { font-size: 13px; color: var(--muted); }
 
 .card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.stage-block { border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.stage-block h3 { color: var(--crimson); font-family: var(--font-display); font-size: 18px; }
 .project { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); cursor: pointer; }
 .project.active { border-color: var(--crimson); background: #FBF3F0; }
 .project p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
@@ -71,9 +66,7 @@ textarea { min-height: 70px; resize: vertical; }
 .tab:hover { color: var(--crimson); }
 .tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
 .tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
-.login-wrap { display: flex; justify-content: center; padding: 60px 16px; }
-.login-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
-.login-card h2 { margin: 0; }
+
 .list { display: flex; flex-direction: column; gap: 10px; }
 .item { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
 .item p { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
@@ -81,45 +74,35 @@ textarea { min-height: 70px; resize: vertical; }
 .thumb { width: 84px; height: 64px; border-radius: 4px; object-fit: cover; background: var(--chip); flex-shrink: 0; }
 .empty { color: var(--muted); font-style: italic; font-size: 14px; margin: 0; }
 .tag { font-size: 12px; background: var(--chip); color: var(--crimson); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--panel); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 14px; }
+.toast:empty { display: none; }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   aside { border-right: none; border-bottom: 1px solid var(--line); }
-  .grid2, .stage-grid { grid-template-columns: 1fr; }
   main { padding: 20px 16px 40px; }
 }
 </style>
 </head>
 <body>
 <div class="accent" aria-hidden="true"></div>
-<div class="demo-banner">Protótipo com dados de exemplo. Nada é salvo ainda.</div>
 
 <header class="topbar">
   <span class="brand">MS Services China · Painel</span>
-  <span style="display:flex;gap:12px;align-items:center">
+  <div class="user">
     <span class="badge">Administrador</span>
-    <button id="logout" class="btn-ghost" type="button" hidden>Sair</button>
-  </span>
+    <span id="user-email"></span>
+    <button id="logout" class="btn-ghost" type="button">Sair</button>
+  </div>
 </header>
-
-<section id="login" class="login-wrap">
-  <form id="login-form" class="card login-card">
-    <p class="eyebrow">Acesso restrito</p>
-    <h2>Entrar no painel</h2>
-    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
-    <label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
-    <button class="btn" type="submit">Entrar</button>
-    <p id="login-msg" class="muted" role="status"></p>
-  </form>
-</section>
 
 <div class="layout" id="app" hidden>
   <aside>
     <p class="eyebrow">Clientes</p>
     <div id="client-list" class="list"></div>
-    <form id="new-client" style="margin-top:8px">
+    <form id="new-client" onsubmit="addClient(event)" style="margin-top:8px">
       <label>Nome do cliente<input name="name" required></label>
-      <label>E-mail (login)<input name="email" type="email" required></label>
+      <label>E-mail do cliente<input name="email" type="email" required></label>
       <button class="btn" type="submit">Adicionar cliente</button>
     </form>
   </aside>
@@ -127,124 +110,215 @@ textarea { min-height: 70px; resize: vertical; }
   <main id="workspace"></main>
 </div>
 
+<div id="toast" class="toast" role="status"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/supabase.js"></script>
 <script>
-// Dados de exemplo. Depois virão do Supabase, já protegidos pelo login de administrador.
-// Cada atualização pertence a uma etapa (stage: índice de 0 a 3).
-const STAGES = ["Busca de fornecedores", "Verificação", "Amostras", "Decisão e pedido"];
-const state = {
-  selectedClient: 0,
-  selectedProject: 0,
-  pending: null, // item aguardando confirmação de remoção, ex.: "samples:1"
-  stageTab: 0, // aba de etapa aberta na seção de atualizações
-  clients: [
-    { name: "Carla Mendes", email: "carla@exemplo.com", projects: [
-      { name: "Luminárias de LED para varejo", summary: "Busca e verificação de fornecedores.", stage: 2, status: "em andamento",
-        updates: [
-          { date: "02/12/2026", title: "Pesquisa iniciada", body: "9 fábricas levantadas.", stage: 0 },
-          { date: "10/12/2026", title: "Verificação concluída em duas fábricas", body: "Registro e endereço confirmados.", stage: 1 },
-          { date: "18/12/2026", title: "Amostras enviadas pelo fornecedor", body: "Duas fábricas enviaram amostras.", stage: 2 }
-        ],
-        samples: [
-          { name: "Modelo A · branco 12W", date: "18/12/2026", notes: "Bom acabamento. Testar driver.", photo: "" },
-          { name: "Modelo B · preto 18W", date: "18/12/2026", notes: "Mais pesado que o esperado.", photo: "" }
-        ] }
-    ]},
-    { name: "Rafael Souza", email: "rafael@exemplo.com", projects: [
-      { name: "Utensílios de cozinha", summary: "Pesquisa inicial de fábricas.", stage: 0, status: "em andamento", updates: [], samples: [] }
-    ]}
-  ]
-};
+let clients = [];
+let projects = [];
+let selectedClientId = null;
+let selectedProjectId = null;
+let stageTab = 0;
+let pending = null; // item aguardando confirmação de remoção, ex.: "sample:<id>"
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const today = () => new Date().toLocaleDateString("pt-BR");
-const client = () => state.clients[state.selectedClient];
-const project = () => client()?.projects[state.selectedProject];
+const el = (id) => document.getElementById(id);
+const selectedClient = () => clients.find((c) => c.id === selectedClientId);
+const selectedProject = () => projects.find((p) => p.id === selectedProjectId);
 
-// Botão de remover com confirmação em dois cliques (alert() não funciona no preview).
-const removeBtn = (kind, i) => {
-  const armed = state.pending === kind + ":" + i;
-  return `<button class="btn-danger" onclick="removeItem('${kind}', ${i})">${armed ? "Confirmar?" : "Remover"}</button>`;
-};
+function toast(text) {
+  el("toast").textContent = text;
+  setTimeout(() => { if (el("toast").textContent === text) el("toast").textContent = ""; }, 4000);
+}
+
+// Executa uma gravação no banco e mostra o erro, se houver.
+async function run(query) {
+  const { error } = await query;
+  if (error) { toast("Erro: " + error.message); return false; }
+  return true;
+}
+
+async function loadClients() {
+  const { data, error } = await sb.from("clients").select("id, name, email, user_id").order("name");
+  if (error) toast("Erro ao carregar clientes: " + error.message);
+  clients = data ?? [];
+}
+
+async function loadProjects() {
+  projects = [];
+  if (!selectedClientId) return;
+  const { data, error } = await sb.from("projects")
+    .select("id, name, summary, stage_index, created_at, updates(id, stage_index, title, body, created_at), samples(id, name, notes, created_at, sample_photos(id, storage_path))")
+    .eq("client_id", selectedClientId)
+    .order("created_at", { ascending: false });
+  if (error) toast("Erro ao carregar projetos: " + error.message);
+  projects = data ?? [];
+}
+
+// ---- Clientes ----
+async function selectClient(id) {
+  selectedClientId = id;
+  selectedProjectId = null;
+  await loadProjects();
+  render();
+}
+
+async function addClient(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!(await run(sb.from("clients").insert({ name: f.get("name"), email: f.get("email") })))) return;
+  e.target.reset();
+  await loadClients();
+  render();
+}
+
+// ---- Projetos ----
+async function selectProject(id) {
+  selectedProjectId = id;
+  stageTab = selectedProject().stage_index;
+  render();
+}
+
+async function addProject(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!(await run(sb.from("projects").insert({ client_id: selectedClientId, name: f.get("name"), summary: f.get("summary") })))) return;
+  e.target.reset();
+  await loadProjects();
+  selectedProjectId = projects[0]?.id ?? null; // o mais recente vem primeiro
+  stageTab = selectedProject()?.stage_index ?? 0;
+  render();
+}
+
+async function setStage(i) {
+  if (await run(sb.from("projects").update({ stage_index: i }).eq("id", selectedProjectId))) {
+    await loadProjects();
+    render();
+  }
+}
+
+function showStageTab(i) {
+  stageTab = i;
+  render();
+}
+
+// ---- Atualizações e amostras ----
+async function addUpdate(e, stage) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const ok = await run(sb.from("updates").insert({ project_id: selectedProjectId, stage_index: stage, title: f.get("title"), body: f.get("body") }));
+  if (ok) { await loadProjects(); render(); }
+}
+
+async function addSample(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const file = f.get("photo");
+  const { data: sample, error } = await sb.from("samples")
+    .insert({ project_id: selectedProjectId, name: f.get("name"), notes: f.get("notes") })
+    .select("id").single();
+  if (error) { toast("Erro: " + error.message); return; }
+
+  if (file && file.size) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = `${selectedProjectId}/${sample.id}/${safeName}`;
+    const up = await sb.storage.from("sample-photos").upload(path, file, { contentType: file.type });
+    if (up.error) toast("Amostra salva, mas a foto falhou: " + up.error.message);
+    else await run(sb.from("sample_photos").insert({ sample_id: sample.id, storage_path: path }));
+  }
+  await loadProjects();
+  render();
+}
+
+async function deleteSample(id) {
+  const sample = selectedProject().samples.find((s) => s.id === id);
+  const paths = (sample?.sample_photos ?? []).map((p) => p.storage_path);
+  if (paths.length) await sb.storage.from("sample-photos").remove(paths);
+  await run(sb.from("samples").delete().eq("id", id));
+}
+
+// Remover pede confirmação: o primeiro clique só arma o botão.
+async function confirmRemove(kind, id) {
+  const key = kind + ":" + id;
+  if (pending !== key) { pending = key; render(true); return; }
+  pending = null;
+
+  if (kind === "client") await run(sb.from("clients").delete().eq("id", id));
+  if (kind === "project") await run(sb.from("projects").delete().eq("id", id));
+  if (kind === "update") await run(sb.from("updates").delete().eq("id", id));
+  if (kind === "sample") await deleteSample(id);
+
+  await loadClients();
+  if (!selectedClient()) selectedClientId = null;
+  await loadProjects();
+  if (!selectedProject()) selectedProjectId = null;
+  render();
+}
+
+// ---- Renderização ----
+function removeBtn(kind, id) {
+  const armed = pending === kind + ":" + id;
+  return `<button class="btn-danger" onclick="confirmRemove('${kind}', '${id}')">${armed ? "Confirmar?" : "Remover"}</button>`;
+}
 
 function renderClients() {
-  document.getElementById("client-list").innerHTML = state.clients.map((c, i) => `
-    <button class="client-btn ${i === state.selectedClient ? "active" : ""}" onclick="selectClient(${i})">
-      <strong>${esc(c.name)}</strong><span>${c.projects.length} projeto(s) · ${esc(c.email)}</span>
-    </button>`).join("");
+  el("client-list").innerHTML = clients.length
+    ? clients.map((c) => `
+      <button class="client-btn ${c.id === selectedClientId ? "active" : ""}" onclick="selectClient('${c.id}')">
+        <strong>${escHtml(c.name)}</strong><span>${escHtml(c.email)}${c.user_id ? "" : " · sem acesso"}</span>
+      </button>`).join("")
+    : '<p class="empty">Nenhum cliente cadastrado.</p>';
 }
 
-// Bloco de uma etapa: mostra só as atualizações dela e tem seu próprio formulário.
-function stageBlock(p, si) {
-  const items = p.updates.map((u, idx) => ({ u, idx })).filter((x) => x.u.stage === si);
+function renderProjectDetail(p) {
+  const tabs = STAGES.map((s, i) => {
+    const count = p.updates.filter((u) => u.stage_index === i).length;
+    return `<button class="tab ${i === stageTab ? "on" : ""}" type="button" onclick="showStageTab(${i})">${i + 1}. ${escHtml(s)}<span class="count">${count}</span></button>`;
+  }).join("");
+
+  const updates = p.updates
+    .filter((u) => u.stage_index === stageTab)
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
   return `
-    <div class="stage-block">
-      <div class="list">
-        ${items.length ? items.map(({ u, idx }) => `
-          <div class="item">
-            <div><span class="meta">${esc(u.date)}</span><h3 style="font-size:15px">${esc(u.title)}</h3><p>${esc(u.body)}</p></div>
-            ${removeBtn("updates", idx)}
-          </div>`).join("") : '<p class="empty">Nenhuma atualização nesta etapa.</p>'}
-      </div>
-      <form onsubmit="addUpdate(event, ${si})">
-        <label>Título<input name="title" required></label>
-        <label>Texto<textarea name="body"></textarea></label>
-        <button class="btn" type="submit">Publicar nesta etapa</button>
-      </form>
-    </div>`;
-}
-
-function renderWorkspace() {
-  const c = client();
-  const ws = document.getElementById("workspace");
-  if (!c) { ws.innerHTML = '<p class="empty">Adicione um cliente para começar.</p>'; return; }
-
-  const projects = c.projects.length
-    ? c.projects.map((p, i) => `
-      <div class="project ${i === state.selectedProject ? "active" : ""}" onclick="selectProject(${i})">
-        <div><h3>${esc(p.name)}</h3><p>${esc(STAGES[p.stage])} · ${esc(p.status)}</p></div>
-        <span class="tag">${p.stage + 1}/${STAGES.length}</span>
-      </div>`).join("")
-    : '<p class="empty">Este cliente ainda não tem projetos.</p>';
-
-  const p = project();
-  const detail = p ? `
     <section class="card">
-      <p class="eyebrow">Projeto</p>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-        <h2>${esc(p.name)}</h2>
-        ${removeBtn("project", state.selectedProject)}
+        <h2>${escHtml(p.name)}</h2>
+        ${removeBtn("project", p.id)}
       </div>
-      <p class="muted">${esc(p.summary)}</p>
+      <p class="muted">${escHtml(p.summary)}</p>
       <h3 style="margin:18px 0 8px">Etapa atual do projeto</h3>
       <div class="stage-picker">
-        ${STAGES.map((s, i) => `<button class="${i === p.stage ? "on" : ""}" onclick="setStage(${i})">${i + 1}. ${esc(s)}</button>`).join("")}
+        ${STAGES.map((s, i) => `<button class="${i === p.stage_index ? "on" : ""}" onclick="setStage(${i})">${i + 1}. ${escHtml(s)}</button>`).join("")}
       </div>
     </section>
 
     <section class="card">
       <h2>Atualizações por etapa</h2>
-      <p class="muted" style="margin-bottom:16px">Cada etapa tem suas próprias atualizações, independentes das outras.</p>
-      <div class="tabs" role="tablist">
-        ${STAGES.map((s, si) => {
-          const count = p.updates.filter((u) => u.stage === si).length;
-          const on = si === state.stageTab;
-          return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStageTab(${si})">${si + 1}. ${esc(s)}<span class="count">${count}</span></button>`;
-        }).join("")}
+      <div class="tabs">${tabs}</div>
+      <div class="list" style="margin-bottom:16px">
+        ${updates.length ? updates.map((u) => `
+          <div class="item">
+            <div><span class="meta">${fmtDate(u.created_at)}</span><h3 style="font-size:15px">${escHtml(u.title)}</h3><p>${escHtml(u.body)}</p></div>
+            ${removeBtn("update", u.id)}
+          </div>`).join("") : '<p class="empty">Nenhuma atualização nesta etapa.</p>'}
       </div>
-      ${stageBlock(p, state.stageTab)}
+      <form onsubmit="addUpdate(event, ${stageTab})">
+        <label>Título<input name="title" required></label>
+        <label>Texto<textarea name="body"></textarea></label>
+        <button class="btn" type="submit">Publicar nesta etapa</button>
+      </form>
     </section>
 
     <section class="card">
       <h2>Amostras</h2>
       <div class="list" style="margin-bottom:16px">
-        ${p.samples.length ? p.samples.map((s, i) => `
+        ${p.samples.length ? p.samples.map((s) => `
           <div class="item">
-            ${s.photo ? `<img class="thumb" src="${s.photo}" alt="">` : '<div class="thumb"></div>'}
-            <div style="flex:1"><span class="meta">${esc(s.date)}</span><h3>${esc(s.name)}</h3><p>${esc(s.notes)}</p></div>
-            ${removeBtn("samples", i)}
-          </div>`).join("")
-        : '<p class="empty">Nenhuma amostra ainda.</p>'}
+            <img class="thumb" data-path="${escHtml(s.sample_photos[0]?.storage_path ?? "")}" alt="">
+            <div style="flex:1"><span class="meta">${fmtDate(s.created_at)}</span><h3 style="font-size:15px">${escHtml(s.name)}</h3><p>${escHtml(s.notes)}</p></div>
+            ${removeBtn("sample", s.id)}
+          </div>`).join("") : '<p class="empty">Nenhuma amostra ainda.</p>'}
       </div>
       <form onsubmit="addSample(event)">
         <label>Nome da amostra<input name="name" required></label>
@@ -252,150 +326,80 @@ function renderWorkspace() {
         <label>Foto<input name="photo" type="file" accept="image/*"></label>
         <button class="btn" type="submit">Adicionar amostra</button>
       </form>
-    </section>` : `
-    <section class="card">
-      <h2>Novo projeto para ${esc(c.name)}</h2>
-      <form onsubmit="addProject(event)">
-        <label>Nome do projeto<input name="name" required></label>
-        <label>Resumo<textarea name="summary"></textarea></label>
-        <button class="btn" type="submit">Criar projeto</button>
-      </form>
     </section>`;
+}
 
+function renderWorkspace() {
+  const c = selectedClient();
+  const ws = el("workspace");
+  if (!c) { ws.innerHTML = '<p class="empty">Cadastre um cliente para começar.</p>'; return; }
+
+  const p = selectedProject();
   ws.innerHTML = `
     <div>
       <p class="eyebrow">Cliente</p>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-        <h1>${esc(c.name)}</h1>
-        ${removeBtn("client", state.selectedClient)}
+        <h1>${escHtml(c.name)}</h1>
+        ${removeBtn("client", c.id)}
       </div>
-      <p class="muted">${esc(c.email)}</p>
+      <p class="muted">${escHtml(c.email)} · ${c.user_id ? "Conta de acesso criada" : "Sem conta de acesso ainda"}</p>
     </div>
+
     <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h2 style="margin:0">Projetos</h2>
-        <button class="btn-ghost" onclick="newProjectForm()">+ Novo projeto</button>
+      <h2>Projetos</h2>
+      <div class="list" style="margin-bottom:16px">
+        ${projects.length ? projects.map((pr) => `
+          <div class="project ${pr.id === selectedProjectId ? "active" : ""}" onclick="selectProject('${pr.id}')">
+            <div><h3>${escHtml(pr.name)}</h3><p>${escHtml(STAGES[pr.stage_index])}</p></div>
+            <span class="tag">${pr.stage_index + 1}/${STAGES.length}</span>
+          </div>`).join("") : '<p class="empty">Este cliente ainda não tem projetos.</p>'}
       </div>
-      <div class="list">${projects}</div>
+      <form onsubmit="addProject(event)">
+        <label>Novo projeto<input name="name" required></label>
+        <label>Resumo<textarea name="summary"></textarea></label>
+        <button class="btn" type="submit">Criar projeto</button>
+      </form>
     </section>
-    ${detail}`;
+
+    ${p ? renderProjectDetail(p) : ""}`;
 }
 
-// Qualquer ação que não seja remover desarma a confirmação pendente.
+// As fotos ficam num bucket privado: cada uma recebe um link temporário.
+async function fillThumbs() {
+  for (const img of document.querySelectorAll("img[data-path]")) {
+    if (!img.dataset.path) continue;
+    const { data } = await sb.storage.from("sample-photos").createSignedUrl(img.dataset.path, 3600);
+    if (data) img.src = data.signedUrl;
+  }
+}
+
 function render(keep = false) {
-  if (!keep) state.pending = null;
+  if (!keep) pending = null;
   renderClients();
   renderWorkspace();
-}
-// Ao abrir um projeto, a aba começa na etapa atual dele.
-function openStageTab() { state.stageTab = project()?.stage ?? 0; }
-function selectClient(i) { state.selectedClient = i; state.selectedProject = 0; openStageTab(); render(); }
-function selectProject(i) { state.selectedProject = i; openStageTab(); render(); }
-function showStageTab(i) { state.stageTab = i; render(); }
-function newProjectForm() { state.selectedProject = -1; render(); }
-function setStage(i) { project().stage = i; render(); }
-
-function removeItem(kind, i) {
-  const key = kind + ":" + i;
-  if (state.pending !== key) { state.pending = key; render(true); return; }
-  state.pending = null;
-  if (kind === "client") {
-    state.clients.splice(i, 1);
-    state.selectedClient = Math.max(0, i - 1);
-    state.selectedProject = 0;
-  } else if (kind === "project") {
-    client().projects.splice(i, 1);
-    state.selectedProject = 0;
-  } else {
-    project()[kind].splice(i, 1);
-  }
-  render();
+  fillThumbs();
 }
 
-function addUpdate(e, stage) {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  project().updates.push({ date: today(), title: f.get("title"), body: f.get("body"), stage });
-  render();
-}
+// ---- Entrada: só administradores ficam aqui ----
+(async () => {
+  const user = await getUser();
+  if (!user) { location.replace("../entrar/"); return; }
+  if (!(await isAdmin(user.id))) { location.replace("../cliente/"); return; }
 
-function addSample(e) {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const file = f.get("photo");
-  const add = (photo) => { project().samples.unshift({ name: f.get("name"), date: today(), notes: f.get("notes"), photo }); render(); };
-  if (file && file.size) {
-    const reader = new FileReader();
-    reader.onload = () => add(reader.result);
-    reader.readAsDataURL(file);
-  } else add("");
-}
-
-function addProject(e) {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  client().projects.push({ name: f.get("name"), summary: f.get("summary"), stage: 0, status: "em andamento", updates: [], samples: [] });
-  state.selectedProject = client().projects.length - 1;
-  render();
-}
-
-document.getElementById("new-client").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  state.clients.push({ name: f.get("name"), email: f.get("email"), projects: [] });
-  state.selectedClient = state.clients.length - 1;
-  state.selectedProject = -1;
-  e.target.reset();
-  render();
-});
-
-// ---- Login ----
-// A chave pública (publishable) pode ficar no site. Nunca use a service_role aqui.
-const SUPABASE_URL = "https://jxgxhqbineyooccyobph.supabase.co";
-const SUPABASE_KEY = "sb_publishable_647nS5Gjt4ubqwqgwQt3gw_9Qls2OKm";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const loginEl = document.getElementById("login");
-const appEl = document.getElementById("app");
-const logoutBtn = document.getElementById("logout");
-const loginMsg = document.getElementById("login-msg");
-
-function showLogin(msg) {
-  if (msg) loginMsg.textContent = msg;
-  loginEl.hidden = false;
-  appEl.hidden = true;
-  logoutBtn.hidden = true;
-}
-
-// Só entra no painel quem tem linha na tabela admins.
-async function enterIfAdmin(session) {
-  const { data, error } = await sb.from("admins").select("user_id").eq("user_id", session.user.id);
-  if (error || !data || data.length === 0) {
+  el("user-email").textContent = user.email;
+  el("logout").addEventListener("click", async () => {
     await sb.auth.signOut();
-    showLogin("Esta conta não tem acesso de administrador.");
-    return;
+    location.replace("../entrar/");
+  });
+  el("app").hidden = false;
+
+  await loadClients();
+  if (clients.length) {
+    selectedClientId = clients[0].id;
+    await loadProjects();
   }
-  loginMsg.textContent = "";
-  loginEl.hidden = true;
-  appEl.hidden = false;
-  logoutBtn.hidden = false;
   render();
-}
-
-sb.auth.onAuthStateChange((_event, session) => {
-  if (session) enterIfAdmin(session);
-  else showLogin();
-});
-
-document.getElementById("login-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  loginMsg.textContent = "Entrando...";
-  const { error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
-  if (error) loginMsg.textContent = "E-mail ou senha incorretos.";
-});
-
-logoutBtn.addEventListener("click", () => sb.auth.signOut());
+})();
 </script>
 </body>
 </html>

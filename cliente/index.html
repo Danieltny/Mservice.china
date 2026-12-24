@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Client portal · MS Services China</title>
-<meta name="claude:search" content="Preview of the MS Services China client portal, showing the progress of a product sourcing project, updates and sample photos. Sample data. Looks like a project tracking page with stages, a timeline and a photo gallery.">
+<title>Área do cliente · MS Services China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,10 +17,10 @@
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
 .accent { height: 4px; background: var(--crimson); }
-.demo-banner { background: var(--gold); color: var(--panel); text-align: center; font-size: 13px; font-weight: 600; padding: 8px 16px; }
 
 .topbar { background: var(--white); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; gap: 16px; flex-wrap: wrap; }
 .brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--crimson); text-decoration: none; }
@@ -33,41 +32,44 @@ main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; display: flex
 h1 { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 46px; color: var(--crimson); margin: 0; }
 h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; color: var(--crimson); margin: 0 0 16px; }
 .lead { color: var(--muted); font-size: 17px; margin: 12px 0 0; max-width: 680px; }
+.empty { color: var(--muted); font-style: italic; margin: 0; }
+.notice { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 32px; text-align: center; color: var(--muted); }
+select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
 
-/* Stages */
-.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+/* Etapas */
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .stage { padding: 18px 18px 20px; border-right: 1px solid var(--line); }
 .stage:last-child { border-right: none; }
 .stage .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
 .stage.done .dot { background: var(--done); border-color: var(--done); color: #fff; }
 .stage.current .dot { border-color: var(--crimson); color: var(--crimson); }
 .stage.current { background: #FBF3F0; }
-.stage h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
-.stage p { font-size: 13px; color: var(--muted); margin: 0; }
+.stage h3 { font-size: 15px; font-weight: 600; margin: 0; }
 
-/* Updates */
-.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
-.update { position: relative; padding: 0 0 26px 24px; }
-.update::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); }
-.update .date { font-size: 13px; font-weight: 600; color: var(--eyebrow); margin: 0; }
-.update h3 { font-size: 18px; font-weight: 600; margin: 4px 0 6px; }
-.update p { margin: 0; color: var(--ink); }
-
-/* Samples */
-.samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.sample { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.sample svg { display: block; width: 100%; height: 170px; background: var(--chip); }
-.sample .body { padding: 14px 16px 16px; }
-.sample h3 { font-family: var(--font-display); font-size: 19px; margin: 0 0 4px; color: var(--crimson); }
-.sample .meta { font-size: 13px; color: var(--eyebrow); font-weight: 600; margin: 0 0 8px; }
-.sample p { font-size: 14px; color: var(--muted); margin: 0; }
-
-.empty { color: var(--muted); font-style: italic; }
+/* Abas */
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 .tab { background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px; font: 600 14px var(--font-body); color: var(--muted); cursor: pointer; }
 .tab:hover { color: var(--crimson); }
 .tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
 .tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+
+/* Atualizações */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.update { position: relative; padding: 0 0 26px 24px; }
+.update::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); }
+.update .date { font-size: 13px; font-weight: 600; color: var(--eyebrow); margin: 0; }
+.update h3 { font-size: 18px; font-weight: 600; margin: 4px 0 6px; }
+.update p { margin: 0; }
+
+/* Amostras */
+.samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.sample { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sample img, .sample svg { display: block; width: 100%; height: 170px; object-fit: cover; background: var(--chip); }
+.sample .body { padding: 14px 16px 16px; }
+.sample h3 { font-family: var(--font-display); font-size: 19px; margin: 0 0 4px; color: var(--crimson); }
+.sample .meta { font-size: 13px; color: var(--eyebrow); font-weight: 600; margin: 0 0 8px; }
+.sample p { font-size: 14px; color: var(--muted); margin: 0; }
+
 footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px; }
 
 @media (max-width: 800px) {
@@ -82,119 +84,160 @@ footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px
 </head>
 <body>
 <div class="accent" aria-hidden="true"></div>
-<div class="demo-banner">Preview with sample data. The Supabase connection has not been set up yet.</div>
 
 <header class="topbar">
-  <a class="brand" href="/">MS Services China</a>
+  <a class="brand" href="../">MS Services China</a>
   <div class="user">
-    <span id="client-email">client@example.com</span>
-    <button class="btn-ghost" type="button">Sign out</button>
+    <span id="user-email"></span>
+    <button id="logout" class="btn-ghost" type="button">Sair</button>
   </div>
 </header>
 
 <main>
-  <section>
-    <p class="eyebrow">Your project</p>
-    <h1 id="project-name">Product research</h1>
-    <p class="lead" id="project-summary"></p>
-  </section>
+  <div id="empty" class="notice" hidden></div>
 
-  <section>
-    <p class="eyebrow">Progress</p>
-    <h2>Where we are</h2>
-    <div class="stages" id="stages"></div>
-  </section>
+  <div id="content" hidden>
+    <section>
+      <p class="eyebrow">Seu projeto</p>
+      <div id="project-picker" hidden style="margin-bottom:12px"><select id="project-select"></select></div>
+      <h1 id="project-name"></h1>
+      <p class="lead" id="project-summary"></p>
+    </section>
 
-  <section>
-    <p class="eyebrow">Updates</p>
-    <h2>By stage</h2>
-    <div class="tabs" role="tablist" id="stage-tabs"></div>
-    <div id="updates" role="tabpanel"></div>
-  </section>
+    <section>
+      <p class="eyebrow">Andamento</p>
+      <h2>Em que pé estamos</h2>
+      <div class="stages" id="stages"></div>
+    </section>
 
-  <section>
-    <p class="eyebrow">Samples</p>
-    <h2>Photos and notes</h2>
-    <div class="samples" id="samples"></div>
-  </section>
+    <section>
+      <p class="eyebrow">Atualizações</p>
+      <h2>Por etapa</h2>
+      <div class="tabs" role="tablist" id="stage-tabs"></div>
+      <div id="updates" role="tabpanel"></div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Amostras</p>
+      <h2>Fotos e observações</h2>
+      <div class="samples" id="samples"></div>
+    </section>
+  </div>
 </main>
 
-<footer>© 2026 MS Services China · Questions: mservices.china@gmail.com</footer>
+<footer>© 2026 MS Services China · Dúvidas: mservices.china@gmail.com</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/supabase.js"></script>
 <script>
-// Sample data. Later this will be loaded from Supabase, following the access rules.
-const demo = {
-  client: "client@example.com",
-  project: {
-    name: "LED luminaires for retail",
-    summary: "Tracking the supplier search and verification for the new luminaire line.",
-    stageIndex: 2
-  },
-  stages: [
-    { title: "Supplier search", text: "Factories researched" },
-    { title: "Verification", text: "Registration, pricing and terms" },
-    { title: "Samples", text: "Receiving and inspection" },
-    { title: "Decision and order", text: "Choice and first order" }
-  ],
-  updates: [
-    { date: "Dec 18, 2026", title: "Samples shipped by the supplier", body: "Two factories have sent samples. We are waiting to inspect the packaging.", stage: 2 },
-    { date: "Dec 10, 2026", title: "Verification completed for two factories", body: "We confirmed registration and address for both companies. One was dropped due to inconsistencies.", stage: 1 },
-    { date: "Dec 2, 2026", title: "Research started", body: "We identified 9 factories with capacity for the requested model.", stage: 0 }
-  ],
-  samples: [
-    { name: "Model A · white 12W", date: "Dec 18, 2026", notes: "Good finish. Test driver durability under continuous use." },
-    { name: "Model B · black 18W", date: "Dec 18, 2026", notes: "Heavier than expected. Confirm freight cost with the supplier." },
-    { name: "Model C · gold 9W", date: "Dec 19, 2026", notes: "Colour matches the reference. Packaging needs reinforcement." }
-  ]
-};
+let projects = [];
+let activeProjectId = null;
+let activeStage = 0;
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const el = (id) => document.getElementById(id);
+const placeholder = `<svg viewBox="0 0 300 170" role="img" aria-label="Sem foto"><rect width="300" height="170" fill="#F0E3D8"/><circle cx="150" cy="80" r="36" fill="#F0CD91" opacity="0.8"/></svg>`;
 
-// Placeholder image (SVG) until real photos are available.
-const placeholder = (i) => `
-<svg viewBox="0 0 300 170" role="img" aria-label="Sample photo placeholder">
-  <rect width="300" height="170" fill="#F0E3D8"/>
-  <circle cx="150" cy="80" r="${36 + i * 4}" fill="#F0CD91" opacity="0.8"/>
-  <rect x="${110 + i * 10}" y="118" width="80" height="14" rx="3" fill="#70162C" opacity="0.35"/>
-</svg>`;
+function showNotice(text) {
+  el("empty").textContent = text;
+  el("empty").hidden = false;
+  el("content").hidden = true;
+}
 
-document.getElementById("client-email").textContent = demo.client;
-document.getElementById("project-name").textContent = demo.project.name;
-document.getElementById("project-summary").textContent = demo.project.summary;
+function activeProject() {
+  return projects.find((p) => p.id === activeProjectId);
+}
 
-document.getElementById("stages").innerHTML = demo.stages.map((s, i) => {
-  const cls = i < demo.project.stageIndex ? "done" : i === demo.project.stageIndex ? "current" : "";
-  const mark = i < demo.project.stageIndex ? "✓" : String(i + 1).padStart(2, "0");
-  return `<div class="stage ${cls}"><div class="dot">${mark}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`;
-}).join("");
+function renderProject() {
+  const p = activeProject();
+  if (!p) return;
+  el("project-name").textContent = p.name;
+  el("project-summary").textContent = p.summary ?? "";
 
-// One tab per stage. The tab opens on the project's current stage.
-let activeStage = demo.project.stageIndex;
+  el("stages").innerHTML = STAGES.map((s, i) => {
+    const cls = i < p.stage_index ? "done" : i === p.stage_index ? "current" : "";
+    const mark = i < p.stage_index ? "✓" : String(i + 1).padStart(2, "0");
+    return `<div class="stage ${cls}"><div class="dot">${mark}</div><h3>${escHtml(s)}</h3></div>`;
+  }).join("");
+
+  el("stage-tabs").innerHTML = STAGES.map((s, i) => {
+    const count = p.updates.filter((u) => u.stage_index === i).length;
+    const on = i === activeStage;
+    return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStage(${i})">${i + 1}. ${escHtml(s)}<span class="count">${count}</span></button>`;
+  }).join("");
+
+  const items = p.updates
+    .filter((u) => u.stage_index === activeStage)
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  el("updates").innerHTML = items.length
+    ? `<ol class="timeline">${items.map((u) => `<li class="update"><p class="date">${fmtDate(u.created_at)}</p><h3>${escHtml(u.title)}</h3><p>${escHtml(u.body)}</p></li>`).join("")}</ol>`
+    : '<p class="empty">Nenhuma atualização nesta etapa ainda.</p>';
+
+  renderSamples(p);
+}
+
+// Fotos ficam num bucket privado: cada uma recebe um link temporário.
+async function renderSamples(p) {
+  const samplesEl = el("samples");
+  if (!p.samples.length) {
+    samplesEl.innerHTML = '<p class="empty">Nenhuma amostra ainda.</p>';
+    return;
+  }
+  const cards = await Promise.all(p.samples.map(async (s) => {
+    const photo = s.sample_photos[0];
+    let url = "";
+    if (photo) {
+      const { data } = await sb.storage.from("sample-photos").createSignedUrl(photo.storage_path, 3600);
+      url = data?.signedUrl ?? "";
+    }
+    const img = url ? `<img src="${escHtml(url)}" alt="${escHtml(s.name)}">` : placeholder;
+    return `<article class="sample">${img}<div class="body"><h3>${escHtml(s.name)}</h3><p class="meta">Recebida em ${fmtDate(s.created_at)}</p><p>${escHtml(s.notes)}</p></div></article>`;
+  }));
+  if (activeProjectId === p.id) samplesEl.innerHTML = cards.join("");
+}
 
 function showStage(i) {
   activeStage = i;
-  renderUpdates();
+  renderProject();
 }
 
-function renderUpdates() {
-  document.getElementById("stage-tabs").innerHTML = demo.stages.map((s, i) => {
-    const count = demo.updates.filter((u) => u.stage === i).length;
-    const on = i === activeStage;
-    return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStage(${i})">${i + 1}. ${esc(s.title)}<span class="count">${count}</span></button>`;
-  }).join("");
-
-  const items = demo.updates.filter((u) => u.stage === activeStage);
-  document.getElementById("updates").innerHTML = items.length
-    ? `<ol class="timeline">${items.map((u) => `<li class="update"><p class="date">${esc(u.date)}</p><h3>${esc(u.title)}</h3><p>${esc(u.body)}</p></li>`).join("")}</ol>`
-    : '<p class="empty">No updates for this stage yet.</p>';
+function selectProject(id) {
+  activeProjectId = id;
+  activeStage = activeProject().stage_index;
+  renderProject();
 }
 
-renderUpdates();
+(async () => {
+  const user = await getUser();
+  if (!user) { location.replace("../entrar/"); return; }
+  if (await isAdmin(user.id)) { location.replace("../admin/"); return; }
 
-const samp = document.getElementById("samples");
-samp.innerHTML = demo.samples.length
-  ? demo.samples.map((s, i) => `<article class="sample">${placeholder(i)}<div class="body"><h3>${esc(s.name)}</h3><p class="meta">Received ${esc(s.date)}</p><p>${esc(s.notes)}</p></div></article>`).join("")
-  : '<p class="empty">No samples added yet.</p>';
+  el("user-email").textContent = user.email;
+  el("logout").addEventListener("click", async () => {
+    await sb.auth.signOut();
+    location.replace("../entrar/");
+  });
+
+  // A RLS já limita a consulta aos projetos deste cliente.
+  const { data, error } = await sb.from("projects")
+    .select("id, name, summary, stage_index, created_at, updates(id, stage_index, title, body, created_at), samples(id, name, notes, created_at, sample_photos(id, storage_path))")
+    .order("created_at", { ascending: false });
+
+  if (error) { showNotice("Não foi possível carregar seus projetos. Tente novamente em instantes."); return; }
+  if (!data.length) { showNotice("Sua conta ainda não está vinculada a nenhum projeto. Fale com a MS Services China."); return; }
+
+  projects = data;
+  activeProjectId = projects[0].id;
+  activeStage = projects[0].stage_index;
+
+  if (projects.length > 1) {
+    el("project-select").innerHTML = projects.map((p) => `<option value="${p.id}">${escHtml(p.name)}</option>`).join("");
+    el("project-select").addEventListener("change", (e) => selectProject(e.target.value));
+    el("project-picker").hidden = false;
+  }
+
+  el("content").hidden = false;
+  renderProject();
+})();
 </script>
 </body>
 </html>

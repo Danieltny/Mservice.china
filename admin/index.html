@@ -255,6 +255,26 @@ async function confirmRemove(kind, id) {
   render();
 }
 
+// Cria o login do cliente pela função do servidor (a chave service_role nunca chega ao navegador).
+async function createAccess(e, clientId) {
+  e.preventDefault();
+  const password = new FormData(e.target).get("password");
+  const { data, error } = await sb.functions.invoke("create-client-access", { body: { clientId, password } });
+
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context.json()).error ?? msg; } catch (_) {}
+    toast("Erro: " + msg);
+    return;
+  }
+  if (data?.error) { toast("Erro: " + data.error); return; }
+
+  toast("Acesso criado. Envie o e-mail e a senha ao cliente.");
+  e.target.reset();
+  await loadClients();
+  render();
+}
+
 // ---- Renderização ----
 function removeBtn(kind, id) {
   const armed = pending === kind + ":" + id;
@@ -344,6 +364,15 @@ function renderWorkspace() {
       </div>
       <p class="muted">${escHtml(c.email)} · ${c.user_id ? "Conta de acesso criada" : "Sem conta de acesso ainda"}</p>
     </div>
+    ${c.user_id ? "" : `
+    <section class="card">
+      <h2>Criar acesso do cliente</h2>
+      <p class="muted" style="margin-bottom:12px">Crie uma senha para ${escHtml(c.email)}. Depois, envie o e-mail e a senha ao cliente por um canal seguro.</p>
+      <form onsubmit="createAccess(event, '${c.id}')">
+        <label>Senha inicial (mínimo de 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn" type="submit">Criar acesso</button>
+      </form>
+    </section>`}
 
     <section class="card">
       <h2>Projetos</h2>

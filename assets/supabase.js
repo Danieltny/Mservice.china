@@ -4,14 +4,16 @@ const SUPABASE_URL = "https://jxgxhqbineyooccyobph.supabase.co";
 const SUPABASE_KEY = "sb_publishable_647nS5Gjt4ubqwqgwQt3gw_9Qls2OKm";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// Etapas em português (painel do administrador) e em inglês (área do cliente).
 const STAGES = ["Busca de fornecedores", "Verificação", "Amostras", "Decisão e pedido"];
+const STAGES_EN = ["Supplier search", "Verification", "Samples", "Decision and order"];
 
 function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function fmtDate(iso) {
-  return new Date(iso).toLocaleDateString("pt-BR");
+function fmtDate(iso, locale = "pt-BR") {
+  return new Date(iso).toLocaleDateString(locale);
 }
 
 async function getUser() {

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Área do cliente · MS Services China</title>
+<title>Client area · MS Services China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-h
 .notice { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 32px; text-align: center; color: var(--muted); }
 select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
 
-/* Etapas */
+/* Stages */
 .stages { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .stage { padding: 18px 18px 20px; border-right: 1px solid var(--line); }
 .stage:last-child { border-right: none; }
@@ -46,14 +46,14 @@ select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid va
 .stage.current { background: #FBF3F0; }
 .stage h3 { font-size: 15px; font-weight: 600; margin: 0; }
 
-/* Abas */
+/* Tabs */
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 .tab { background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px; font: 600 14px var(--font-body); color: var(--muted); cursor: pointer; }
 .tab:hover { color: var(--crimson); }
 .tab.on { color: var(--crimson); border-bottom-color: var(--crimson); }
 .tab .count { display: inline-block; min-width: 22px; text-align: center; background: var(--chip); color: var(--crimson); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
 
-/* Atualizações */
+/* Updates */
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
 .update { position: relative; padding: 0 0 26px 24px; }
 .update::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); }
@@ -61,7 +61,7 @@ select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid va
 .update h3 { font-size: 18px; font-weight: 600; margin: 4px 0 6px; }
 .update p { margin: 0; }
 
-/* Amostras */
+/* Samples */
 .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
 .sample { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .sample img, .sample svg { display: block; width: 100%; height: 170px; object-fit: cover; background: var(--chip); }
@@ -89,7 +89,7 @@ footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px
   <a class="brand" href="../">MS Services China</a>
   <div class="user">
     <span id="user-email"></span>
-    <button id="logout" class="btn-ghost" type="button">Sair</button>
+    <button id="logout" class="btn-ghost" type="button">Sign out</button>
   </div>
 </header>
 
@@ -98,44 +98,45 @@ footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px
 
   <div id="content" hidden>
     <section>
-      <p class="eyebrow">Seu projeto</p>
+      <p class="eyebrow">Your project</p>
       <div id="project-picker" hidden style="margin-bottom:12px"><select id="project-select"></select></div>
       <h1 id="project-name"></h1>
       <p class="lead" id="project-summary"></p>
     </section>
 
     <section>
-      <p class="eyebrow">Andamento</p>
-      <h2>Em que pé estamos</h2>
+      <p class="eyebrow">Progress</p>
+      <h2>Where we are</h2>
       <div class="stages" id="stages"></div>
     </section>
 
     <section>
-      <p class="eyebrow">Atualizações</p>
-      <h2>Por etapa</h2>
+      <p class="eyebrow">Updates</p>
+      <h2>By stage</h2>
       <div class="tabs" role="tablist" id="stage-tabs"></div>
       <div id="updates" role="tabpanel"></div>
     </section>
 
     <section>
-      <p class="eyebrow">Amostras</p>
-      <h2>Fotos e observações</h2>
+      <p class="eyebrow">Samples</p>
+      <h2>Photos and notes</h2>
       <div class="samples" id="samples"></div>
     </section>
   </div>
 </main>
 
-<footer>© 2026 MS Services China · Dúvidas: mservices.china@gmail.com</footer>
+<footer>© 2026 MS Services China · Questions: mservices.china@gmail.com</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../assets/supabase.js"></script>
 <script>
+const EN_LOCALE = "en-US";
 let projects = [];
 let activeProjectId = null;
 let activeStage = 0;
 
 const el = (id) => document.getElementById(id);
-const placeholder = `<svg viewBox="0 0 300 170" role="img" aria-label="Sem foto"><rect width="300" height="170" fill="#F0E3D8"/><circle cx="150" cy="80" r="36" fill="#F0CD91" opacity="0.8"/></svg>`;
+const placeholder = `<svg viewBox="0 0 300 170" role="img" aria-label="No photo yet"><rect width="300" height="170" fill="#F0E3D8"/><circle cx="150" cy="80" r="36" fill="#F0CD91" opacity="0.8"/></svg>`;
 
 function showNotice(text) {
   el("empty").textContent = text;
@@ -153,13 +154,13 @@ function renderProject() {
   el("project-name").textContent = p.name;
   el("project-summary").textContent = p.summary ?? "";
 
-  el("stages").innerHTML = STAGES.map((s, i) => {
+  el("stages").innerHTML = STAGES_EN.map((s, i) => {
     const cls = i < p.stage_index ? "done" : i === p.stage_index ? "current" : "";
     const mark = i < p.stage_index ? "✓" : String(i + 1).padStart(2, "0");
     return `<div class="stage ${cls}"><div class="dot">${mark}</div><h3>${escHtml(s)}</h3></div>`;
   }).join("");
 
-  el("stage-tabs").innerHTML = STAGES.map((s, i) => {
+  el("stage-tabs").innerHTML = STAGES_EN.map((s, i) => {
     const count = p.updates.filter((u) => u.stage_index === i).length;
     const on = i === activeStage;
     return `<button class="tab ${on ? "on" : ""}" role="tab" type="button" aria-selected="${on}" onclick="showStage(${i})">${i + 1}. ${escHtml(s)}<span class="count">${count}</span></button>`;
@@ -169,17 +170,17 @@ function renderProject() {
     .filter((u) => u.stage_index === activeStage)
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   el("updates").innerHTML = items.length
-    ? `<ol class="timeline">${items.map((u) => `<li class="update"><p class="date">${fmtDate(u.created_at)}</p><h3>${escHtml(u.title)}</h3><p>${escHtml(u.body)}</p></li>`).join("")}</ol>`
-    : '<p class="empty">Nenhuma atualização nesta etapa ainda.</p>';
+    ? `<ol class="timeline">${items.map((u) => `<li class="update"><p class="date">${fmtDate(u.created_at, EN_LOCALE)}</p><h3>${escHtml(u.title)}</h3><p>${escHtml(u.body)}</p></li>`).join("")}</ol>`
+    : '<p class="empty">No updates for this stage yet.</p>';
 
   renderSamples(p);
 }
 
-// Fotos ficam num bucket privado: cada uma recebe um link temporário.
+// Photos are in a private bucket: each one gets a temporary link.
 async function renderSamples(p) {
   const samplesEl = el("samples");
   if (!p.samples.length) {
-    samplesEl.innerHTML = '<p class="empty">Nenhuma amostra ainda.</p>';
+    samplesEl.innerHTML = '<p class="empty">No samples yet.</p>';
     return;
   }
   const cards = await Promise.all(p.samples.map(async (s) => {
@@ -190,7 +191,7 @@ async function renderSamples(p) {
       url = data?.signedUrl ?? "";
     }
     const img = url ? `<img src="${escHtml(url)}" alt="${escHtml(s.name)}">` : placeholder;
-    return `<article class="sample">${img}<div class="body"><h3>${escHtml(s.name)}</h3><p class="meta">Recebida em ${fmtDate(s.created_at)}</p><p>${escHtml(s.notes)}</p></div></article>`;
+    return `<article class="sample">${img}<div class="body"><h3>${escHtml(s.name)}</h3><p class="meta">Received ${fmtDate(s.created_at, EN_LOCALE)}</p><p>${escHtml(s.notes)}</p></div></article>`;
   }));
   if (activeProjectId === p.id) samplesEl.innerHTML = cards.join("");
 }
@@ -217,13 +218,13 @@ function selectProject(id) {
     location.replace("../entrar/");
   });
 
-  // A RLS já limita a consulta aos projetos deste cliente.
+  // Row-level security already limits this query to the client's own projects.
   const { data, error } = await sb.from("projects")
     .select("id, name, summary, stage_index, created_at, updates(id, stage_index, title, body, created_at), samples(id, name, notes, created_at, sample_photos(id, storage_path))")
     .order("created_at", { ascending: false });
 
-  if (error) { showNotice("Não foi possível carregar seus projetos. Tente novamente em instantes."); return; }
-  if (!data.length) { showNotice("Sua conta ainda não está vinculada a nenhum projeto. Fale com a MS Services China."); return; }
+  if (error) { showNotice("We could not load your projects. Please try again in a moment."); return; }
+  if (!data.length) { showNotice("Your account is not linked to a project yet. Please contact MS Services China."); return; }
 
   projects = data;
   activeProjectId = projects[0].id;
